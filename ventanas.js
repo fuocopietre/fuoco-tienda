@@ -105,6 +105,26 @@ return;
 }
 }
 }
+/* Elige el talle recién cuando la tienda ya escucha el cambio
+   (si no, el selector muestra 18 pero el carrito sumaría otro talle).
+   Si el stock no acompaña el cambio, vuelve al talle original. */
+function elegirTalle(form, sel) {
+var stock = form.querySelector('input[name="stock"]');
+function aplicar() {
+if (sel.selectedIndex !== 0) return;
+var antes = stock ? stock.value : null;
+sel.value = TALLE_INICIAL;
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+setTimeout(function () {
+if (stock && stock.value === antes) {
+sel.selectedIndex = 0;
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+}
+}, 400);
+}
+if (document.readyState === 'complete') setTimeout(aplicar, 300);
+else window.addEventListener('load', function () { setTimeout(aplicar, 300); });
+}
 function ayuda() {
 var form = document.getElementById('add_to_cart-form');
 if (!form || form.getAttribute('data-fs-ayuda')) return;
@@ -114,10 +134,7 @@ var lab = sel ? form.querySelector('label[for="' + sel.id + '"]') : null;
 var tipo = lab ? lab.textContent.trim() : '';
 if (sel && /^(talle|largo)$/i.test(tipo)) {
 var op = Array.prototype.filter.call(sel.options, function (o) { return o.value === TALLE_INICIAL && !o.disabled; })[0];
-if (op && sel.selectedIndex === 0) {
-sel.value = TALLE_INICIAL;
-sel.dispatchEvent(new Event('change', { bubbles: true }));
-}
+if (op && sel.selectedIndex === 0) elegirTalle(form, sel);
 var a = document.createElement('a');
 a.href = '#';
 a.className = 'fs-talle';
