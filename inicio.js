@@ -1,3 +1,6 @@
+/* Microsoft Clarity (mapas de calor y grabaciones), proyecto Fuoco */
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zjx6j412gl");
+
 /* =====================================================================
    FUOCO · Ajustes generales de la tienda
    1. Las fotos de los bloques "imagen + texto" del inicio (Pulseras,
