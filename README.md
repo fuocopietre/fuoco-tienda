@@ -5,7 +5,7 @@ Scripts propios de la tienda fuoco.com.ar (Empretienda).
 
 - `compra-sugerida.js`: fuente comentada de la compra sugerida (ficha de producto + carrito). Los ajustes están arriba de todo.
 - `compra-sugerida.min.js`: versión comprimida que carga la tienda vía jsDelivr.
-- `ventanas.js`: fuente de las ventanas desplegables de la ficha (estilos + armado). Textos fijos en `TEXTOS`.
+- `ventanas.js`: fuente de las ventanas desplegables de la ficha (estilos + armado). Textos fijos en `TEXTOS`. Al final: talle/largo arranca en 18 cm, link "¿Cuál es mi talle?" que abre Medidas, y línea de confianza debajo de "Agregar al carrito".
 - `ventanas.min.js`: versión comprimida que carga la tienda.
 - `inicio.js`: ajustes generales (fotos del inicio con link a su categoría, links del dominio viejo pasados a fuoco.com.ar).
 - `inicio.min.js`: versión comprimida que carga la tienda.

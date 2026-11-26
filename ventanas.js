@@ -82,3 +82,59 @@ document.querySelectorAll('.product-vip__description').forEach(armar);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
 else correr();
 })();
+
+/* =====================================================================
+   Ayuda para elegir y confianza junto al botón (ficha de producto)
+   - Talle: arranca en 18 cm (el más común) y suma el link
+     "¿Cuál es mi talle?" que abre la ventana de medidas.
+   - Debajo de "Agregar al carrito": línea con hecho a mano, despacho,
+     envío gratis y cambios.
+   ===================================================================== */
+(function () {
+var TALLE_INICIAL = '18 cm';
+var CONFIANZA = 'Hecha a mano en Buenos Aires · Despacho en 2 a 10 días hábiles\x3cbr>Envío gratis desde $80.000 · Cambios hasta 15 días';
+function abrirMedidas(e) {
+e.preventDefault();
+var dets = document.querySelectorAll('.fuoco-acc details');
+for (var i = 0; i < dets.length; i++) {
+var s = dets[i].querySelector('summary');
+if (s && /^(medidas|talle|largo)/i.test(s.textContent.trim()) && dets[i].offsetParent) {
+dets[i].open = true;
+dets[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+return;
+}
+}
+}
+function ayuda() {
+var form = document.getElementById('add_to_cart-form');
+if (!form || form.getAttribute('data-fs-ayuda')) return;
+form.setAttribute('data-fs-ayuda', '1');
+var sel = form.querySelector('select[name^="atributos"]');
+var lab = sel ? form.querySelector('label[for="' + sel.id + '"]') : null;
+var tipo = lab ? lab.textContent.trim() : '';
+if (sel && /^(talle|largo)$/i.test(tipo)) {
+var op = Array.prototype.filter.call(sel.options, function (o) { return o.value === TALLE_INICIAL && !o.disabled; })[0];
+if (op && sel.selectedIndex === 0) {
+sel.value = TALLE_INICIAL;
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+}
+var a = document.createElement('a');
+a.href = '#';
+a.className = 'fs-talle';
+a.textContent = /^largo$/i.test(tipo) ? '¿Qué largo elijo?' : '¿Cuál es mi talle?';
+a.style.cssText = 'float:right;font-size:13px;text-decoration:underline;color:inherit';
+a.addEventListener('click', abrirMedidas);
+lab.appendChild(a);
+}
+var btn = document.getElementById('add_to_cart-btn');
+if (btn) {
+var t = document.createElement('div');
+t.className = 'fs-confianza';
+t.style.cssText = 'margin-top:12px;font-size:13px;line-height:1.6;text-align:center;opacity:.85';
+t.innerHTML = CONFIANZA;
+form.appendChild(t);
+}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ayuda);
+else ayuda();
+})();
