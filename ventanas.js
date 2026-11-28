@@ -88,10 +88,12 @@ else correr();
    - Talle: arranca en 18 cm (el más común) y suma el link
      "¿Cuál es mi talle?" que abre la ventana de medidas.
    - Debajo de "Agregar al carrito": línea con hecho a mano, despacho,
-     envío gratis y cambios.
+     envío gratis y cambios, y botón "¿Dudas? Escribinos por WhatsApp"
+     con el nombre y el link de la pieza ya escritos.
    ===================================================================== */
 (function () {
 var TALLE_INICIAL = '18 cm';
+var WHATSAPP = '5491166052393';
 var CONFIANZA = 'Hecha a mano en Buenos Aires · Despacho en 2 a 10 días hábiles\x3cbr>Envío gratis desde $80.000 · Cambios hasta 15 días';
 function abrirMedidas(e) {
 e.preventDefault();
@@ -150,6 +152,16 @@ t.className = 'fs-confianza';
 t.style.cssText = 'margin-top:12px;font-size:13px;line-height:1.6;text-align:center;opacity:.85';
 t.innerHTML = CONFIANZA;
 form.appendChild(t);
+var tit = document.querySelector('.product-vip__title');
+var pieza = tit ? tit.textContent.trim() : document.title.split(' - ')[0];
+var w = document.createElement('a');
+w.className = 'fs-whatsapp';
+w.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola! Tengo una consulta sobre la ' + pieza + ' (' + location.href.split('?')[0] + ')');
+w.target = '_blank';
+w.rel = 'noopener';
+w.textContent = '¿Dudas? Escribinos por WhatsApp';
+w.style.cssText = 'display:block;margin:12px auto 0;padding:11px 14px;max-width:320px;border:1.5px solid #1A1410;border-radius:999px;text-align:center;font-size:14px;font-weight:600;color:#1A1410;text-decoration:none';
+form.appendChild(w);
 }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ayuda);
