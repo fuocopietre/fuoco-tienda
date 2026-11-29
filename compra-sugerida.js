@@ -15,7 +15,8 @@
     cupon: 'MASDE2PRODUCTOS',  // código del cupón de 2 piezas. Vacío = apagado.
     cuponMonto: 3000,          // lo que descuenta el cupón (solo para el texto)
     sugerenciasFicha: 3,       // cuántas piezas mostrar en la ficha
-    sugerenciasCarrito: 2      // cuántas mostrar en el carrito
+    sugerenciasCarrito: 2,     // cuántas mostrar en el carrito
+    descTransferencia: 10      // % de descuento pagando con transferencia (solo para el texto)
   };
 
   /* Familias de color de cada piedra. Dos piedras "combinan" si comparten
@@ -121,7 +122,14 @@
     '.fs-cart{display:block!important;list-style:none;padding:6px 0 4px}' +
     '.fs-cart .fs-box{margin:6px 0}' +
     '.fs-cart .fs-card{grid-template-columns:56px 1fr}' +
-    '.fs-cart .fs-card img{width:56px;height:56px}';
+    '.fs-cart .fs-card img{width:56px;height:56px}' +
+    '.fs-res{margin:0 0 14px;font-size:14px}' +
+    '.fs-res p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}' +
+    '.fs-res .fs-ahorro{color:#2e7d4f}' +
+    '.fs-res .fs-transf{margin-top:8px;padding:8px 10px;border-radius:4px;background:rgba(194,80,46,.1);color:#1a1614;font-weight:700}' +
+    '.fs-res .fs-transf span:last-child{color:#c2502e}' +
+    '.fs-res small{display:block;font-weight:400;font-size:11px;color:#5a504a}' +
+    '.fs-fin{margin:0 0 18px!important}';
 
   function ponerEstilos() {
     if (document.getElementById('fs-css')) return;
@@ -151,8 +159,10 @@
               !/price|additional/.test(e.className || '')) nombre = e.textContent.trim();
         });
         if (!nombre && img) nombre = (img.getAttribute('alt') || '').replace(/^Producto - /, '').replace(/ - \d+$/, '');
+        var del = w.querySelector('.products-feed__product-price del');
         lista.push({
           url: url, slug: slug, nombre: nombre,
+          precioLista: del ? Number(del.textContent.replace(/[^\d,]/g, '').replace(',', '.')) || 0 : 0,
           img: img ? img.getAttribute('src') : '',
           tipo: tipoDe(nombre), piedras: piedrasDe(nombre, slug)
         });
@@ -351,7 +361,19 @@
       ? 'Te faltan \x3cb>' + plata(falta) + '\x3c/b> para el \x3cb>envío gratis\x3c/b>.'
       : '¡Listo! Tu pedido tiene \x3cb>envío gratis\x3c/b>.') +
       '\x3c/p>\x3cdiv class="fs-track">\x3cdiv class="fs-fill" style="width:' + pct + '%">\x3c/div>\x3c/div>\x3c/div>';
-    li.innerHTML = barra + '\x3cdiv class="fs-box" id="fs-carrito-sug">\x3c/div>';
+    /* Descuentos aplicados y cuánto queda con transferencia (sin el envío). */
+    var transf = total * (1 - AJUSTES.descTransferencia / 100);
+    var resumen = '\x3cdiv class="fs-res">' +
+      '\x3cp class="fs-ahorro" id="fs-ofertas" hidden>\x3c/p>' +
+      (desc ? '\x3cp class="fs-ahorro">\x3cspan>Descuento por llevar 2 o más\x3c/span>\x3cspan>−' + plata(desc) + '\x3c/span>\x3c/p>' : '') +
+      '\x3cp class="fs-transf">\x3cspan>Pagando con transferencia\x3csmall>' + AJUSTES.descTransferencia + '% OFF extra, sin contar el envío\x3c/small>\x3c/span>\x3cspan>' + plata(transf) + '\x3c/span>\x3c/p>' +
+      '\x3c/div>';
+    /* Botón de finalizar compra arriba de las sugerencias: usa el botón original de la tienda. */
+    var fin = document.getElementById('start_checkout-btn');
+    var botonFin = fin ? '\x3cbutton type="button" class="' + esc(fin.className) + ' fs-fin" id="fs-fin">' + esc(fin.getAttribute('data-label') || fin.textContent.trim() || 'Iniciar compra') + '\x3c/button>' : '';
+    li.innerHTML = resumen + barra + botonFin + '\x3cdiv class="fs-box" id="fs-carrito-sug">\x3c/div>';
+    var bf = li.querySelector('#fs-fin');
+    if (bf) bf.addEventListener('click', function () { var o = document.getElementById('start_checkout-btn'); if (o) o.click(); });
 
     var detalle = [].filter.call(ul.children, function (x) { return /Subtotal/.test(x.textContent); })[0];
     if (detalle) ul.insertBefore(li, detalle.nextSibling); else ul.appendChild(li);
@@ -362,7 +384,16 @@
     else if (!yaFesteje) intentarFestejo(0);
 
     catalogo().then(function (todos) {
-      var base = [], excluir = {};
+      var base = [], excluir = {}, ahorro = 0;
+      items.forEach(function (it) {
+        var p = todos.filter(function (x) { return norm(x.nombre) === norm(it.nombre); })[0];
+        if (p && p.precioLista > it.precio_unitario) ahorro += (p.precioLista - it.precio_unitario) * it.cantidad;
+      });
+      var of = document.getElementById('fs-ofertas');
+      if (of && ahorro > 0 && ultimoCarrito === data) {
+        of.innerHTML = '\x3cspan>Ahorro en ofertas\x3c/span>\x3cspan>−' + plata(ahorro) + '\x3c/span>';
+        of.hidden = false;
+      }
       items.forEach(function (it) {
         var p = todos.filter(function (x) { return norm(x.nombre) === norm(it.nombre); })[0];
         if (p) { base.push(p); excluir[p.slug] = 1; }
