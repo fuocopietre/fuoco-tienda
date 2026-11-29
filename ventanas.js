@@ -31,7 +31,7 @@ return '\x3cdetails'+(abierta ? ' open' : '')+'>\x3csummary>'+titulo +
 '\x3c/summary>\x3cdiv class="fuoco-acc__body">'+html+'\x3c/div>\x3c/details>';
 }
 /* Video de cómo medir la muñeca, arriba de Medidas, solo en pulseras. */
-var VIDEO_MEDIR = 'https://cdn.jsdelivr.net/gh/fuocopietre/fuoco-tienda@afced5e/media/como-medir-muneca';
+var VIDEO_MEDIR = 'https://cdn.jsdelivr.net/gh/fuocopietre/fuoco-tienda@dffc7b5/media/como-medir-muneca';
 function esPulsera() {
 var t = document.querySelector('.product-vip__title');
 return /pulsera|combo/i.test(t ? t.textContent : '') || /\/pulseras\//.test(location.pathname);
