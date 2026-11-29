@@ -5,7 +5,7 @@
    Los textos fijos de Cuidados, Entregas y Cambios están en TEXTOS.
    ===================================================================== */
 /* Estilos */
-document.head.insertAdjacentHTML("beforeend","\x3cstyle>.fuoco-acc{margin:8px 0 0;border-top:1px solid rgba(26,20,16,.18);font-family:'DM Sans',sans-serif}.fuoco-acc details{border-bottom:1px solid rgba(26,20,16,.18)}.fuoco-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font-family:'Syne',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;color:#1A1410}.fuoco-acc summary::-webkit-details-marker{display:none}.fuoco-acc summary::after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease;flex:none;margin-left:12px}.fuoco-acc details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.fuoco-acc .fuoco-acc__body{padding:0 2px 18px;font-size:15px;line-height:1.6;color:#2B231D}.fuoco-acc .fuoco-acc__body p{margin:0 0 10px}.fuoco-acc .fuoco-acc__body ul{margin:0 0 10px;padding-left:18px}.fuoco-acc .fuoco-acc__body li{margin-bottom:6px}.fuoco-acc .fuoco-acc__body a{color:#B8461B;text-decoration:underline}@media (min-width:960px){.fuoco-acc-ancho{margin:48px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}.fuoco-acc-ancho .fuoco-acc{margin:0}}\x3c/style>");
+document.head.insertAdjacentHTML("beforeend","\x3cstyle>.fuoco-acc{margin:8px 0 0;border-top:1px solid rgba(26,20,16,.18);font-family:'DM Sans',sans-serif}.fuoco-acc details{border-bottom:1px solid rgba(26,20,16,.18)}.fuoco-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font-family:'Syne',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;color:#1A1410}.fuoco-acc summary::-webkit-details-marker{display:none}.fuoco-acc summary::after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease;flex:none;margin-left:12px}.fuoco-acc details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.fuoco-acc .fuoco-acc__body{padding:0 2px 18px;font-size:15px;line-height:1.6;color:#2B231D}.fuoco-acc .fuoco-acc__body p{margin:0 0 10px}.fuoco-acc .fuoco-acc__body ul{margin:0 0 10px;padding-left:18px}.fuoco-acc .fuoco-acc__body li{margin-bottom:6px}.fuoco-acc .fuoco-acc__body a{color:#B8461B;text-decoration:underline}.fuoco-video{margin:0 0 16px}.fuoco-video p{margin:0 0 8px!important;font-weight:700}.fuoco-video video{display:block;width:100%;max-width:280px;aspect-ratio:9/16;border-radius:6px;background:#e9dfd0;object-fit:cover}@media (min-width:960px){.fuoco-acc-ancho{margin:48px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}.fuoco-acc-ancho .fuoco-acc{margin:0}}\x3c/style>");
 
 /* Armado */
 (function () {
@@ -29,6 +29,15 @@ var DESCARTAR = /env[ií]os? a todo el pa[ií]s/i;
 function seccion(titulo, html, abierta) {
 return '\x3cdetails'+(abierta ? ' open' : '')+'>\x3csummary>'+titulo +
 '\x3c/summary>\x3cdiv class="fuoco-acc__body">'+html+'\x3c/div>\x3c/details>';
+}
+/* Video de cómo medir la muñeca, arriba de Medidas, solo en pulseras. */
+var VIDEO_MEDIR = 'https://cdn.jsdelivr.net/gh/fuocopietre/fuoco-tienda@afced5e/media/como-medir-muneca';
+function esPulsera() {
+var t = document.querySelector('.product-vip__title');
+return /pulsera|combo/i.test(t ? t.textContent : '') || /\/pulseras\//.test(location.pathname);
+}
+function videoMedir() {
+return '\x3cdiv class="fuoco-video">\x3cp>Cómo medir tu muñeca\x3c/p>\x3cvideo src="' + VIDEO_MEDIR + '.mp4" poster="' + VIDEO_MEDIR + '.jpg" muted loop playsinline preload="none" controls>\x3c/video>\x3c/div>';
 }
 function esColgante() {
 var t = document.querySelector('.product-vip__title');
@@ -55,12 +64,19 @@ if (A_MEDIDA.test(t)) { medidas.push(el.outerHTML); return; }
 });
 var html = '\x3cdiv class="fuoco-acc">' +
 seccion('Descripción', desc.join(''), true) +
-(medidas.length ? seccion(tituloMedidas, medidas.join(''), false) : '') +
+(medidas.length ? seccion(tituloMedidas, (esPulsera() ? videoMedir() : '') + medidas.join(''), false) : '') +
 (esColgante() ? seccion('Cuidados', TEXTOS.cuidados, false) : '') +
 seccion('Entregas', TEXTOS.entregas, false) +
 seccion('Cambios y devoluciones', TEXTOS.cambios, false) +
 '\x3c/div>';
 cont.innerHTML = html;
+/* El video arranca solo al abrir la ventana y se pausa al cerrarla. */
+if (!window.__fuocoVideoToggle) { window.__fuocoVideoToggle = 1;
+document.addEventListener('toggle', function (e) {
+var v = e.target && e.target.querySelector && e.target.querySelector('.fuoco-video video');
+if (!v) return;
+if (e.target.open) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+}, true); }
 cont.style.height = 'auto';
 var grilla = document.querySelector('.product-vip__container');
 if (cont.classList.contains('uk-visible@m') && grilla) {
