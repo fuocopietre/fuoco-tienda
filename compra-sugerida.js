@@ -374,6 +374,8 @@
     li.innerHTML = resumen + barra + botonFin + '\x3cdiv class="fs-box" id="fs-carrito-sug">\x3c/div>';
     var bf = li.querySelector('#fs-fin');
     if (bf) bf.addEventListener('click', function () { var o = document.getElementById('start_checkout-btn'); if (o) o.click(); });
+    /* El botón original de abajo se esconde (sigue en la página: el de arriba lo usa). */
+    if (bf && fin) fin.style.display = 'none';
 
     var detalle = [].filter.call(ul.children, function (x) { return /Subtotal/.test(x.textContent); })[0];
     if (detalle) ul.insertBefore(li, detalle.nextSibling); else ul.appendChild(li);
