@@ -130,7 +130,7 @@
           onInit: function (el, ps) {
             el.className = 'fz-blur';
             ps.element.insertBefore(el, ps.element.firstChild);
-            var poner = function () { el.style.backgroundImage = 'url("' + ps.currSlide.data.src + '")'; };
+            var poner = function () { var it = r[1][ps.currIndex] || r[1][0]; el.style.backgroundImage = 'url("' + it.src + '")'; };
             ps.on('change', poner); poner();
           }
         });
