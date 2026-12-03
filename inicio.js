@@ -100,3 +100,42 @@
     '.checkout{background:#EFE6D8}.checkout__fields-container{background:#FAF5EE;border:1px solid #D6C9B6;border-radius:6px;overflow:hidden}.checkout__tabs,.checkout__tab{background:transparent!important}.checkout__tabs{border-bottom:1px solid #D6C9B6!important}.checkout__fields{padding:4px 20px 24px!important}.checkout__tab{font-family:Syne,sans-serif!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:rgba(26,20,16,.35)!important;border-bottom:2px solid transparent!important}.checkout__tab.uk-active{color:#1A1410!important;border-bottom-color:#C2502E!important}.checkout__section-title{font-family:Syne,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#1A1410!important}.checkout__section-subtitle,.checkout__label-text,.checkout__contact-message{font-family:"DM Sans",sans-serif!important;font-size:14px!important;color:#5B4F47!important}.field__label{font-size:12px!important;letter-spacing:.08em!important;color:#6B625B!important}.field__input,.checkout select,.checkout textarea{background:#FFFDF9!important;border:1px solid #D6C9B6!important;border-radius:3px!important;color:#1A1614!important;font-family:"DM Sans",sans-serif!important}.field__input:focus,.checkout select:focus,.checkout textarea:focus{border-color:#C2502E!important;outline:0!important;box-shadow:0 0 0 2px rgba(194,80,46,.15)!important}.checkout .uk-button,.checkout .button{font-family:"DM Sans",sans-serif!important;font-size:14px!important;font-weight:500!important;letter-spacing:1.28px!important;text-transform:uppercase!important;border-radius:3px!important}.checkout__contact-message-link,.login__link{color:#C2502E!important;text-decoration:underline!important}.checkbox__check{border-color:#C2502E!important;color:#C2502E!important}.checkout input[type=radio],.checkout input[type=checkbox]{accent-color:#C2502E}.checkout__detail-container{background:#F5EEE3!important;border-left:1px solid #D6C9B6}.checkout__detail-title{font-family:Syne,sans-serif!important;font-weight:700!important;font-size:20px!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#1A1410!important}.checkout__detail-cart-qty{background:#C2502E!important;color:#EFE6D8!important}.checkout__detail-product-image{border-radius:4px}.checkout__detail-product-title{font-family:"DM Sans",sans-serif!important;font-weight:500!important;color:#1A1410!important}.checkout__detail-product-subtitle,.checkout__detail-resume-title{color:#6B625B!important}.checkout__detail-resume-title--bigger,.checkout__detail-resume-price--bigger{font-family:Syne,sans-serif!important;font-weight:700!important;text-transform:uppercase;color:#1A1410!important}.checkout__detail-divider{border-color:#D6C9B6!important;background:#D6C9B6!important}.modal__title{font-family:Syne,sans-serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.04em}' +
     '\x3c/style>');
 })();
+
+/* =====================================================================
+   Resultados de "Calculá el costo de envío" (ficha y carrito):
+   - El punto de retiro (gratis) va primero y resaltado.
+   - Arriba de las opciones, recordatorio del envío gratis desde $80.000.
+   ===================================================================== */
+(function () {
+  var GRATIS_DESDE = '$80.000';
+  var SEL = '.product-vip__shipping-results,.cart-sidenav_shipment-results';
+  document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
+    '.fs-envio-nota{display:flex;gap:10px;align-items:center;margin:0 0 4px!important;padding:10px 12px;border-radius:4px;background:rgba(46,125,79,.09);color:#2e7d4f;font:500 14px/1.35 "DM Sans",sans-serif}' +
+    '.fs-envio-nota b{font-weight:700}' +
+    '.fs-retiro ul{border:1.5px solid #2e7d4f!important;background:rgba(46,125,79,.04)}' +
+    '.fs-retiro .fs-gratis{color:#2e7d4f;font-weight:700;text-transform:uppercase;letter-spacing:.04em}' +
+    '\x3c/style>');
+  function ordenar(box) {
+    if (box.getAttribute('data-fs-envio')) return;
+    var grupos = [].slice.call(box.children);
+    if (!grupos.length) return;
+    box.setAttribute('data-fs-envio', '1');
+    for (var i = 0; i < grupos.length; i++) {
+      var g = grupos[i];
+      if (/gratis/i.test(g.textContent) && /retir/i.test(g.textContent) && !/correo/i.test(g.querySelector('p') ? g.querySelector('p').textContent : '')) {
+        g.classList.add('fs-retiro');
+        [].forEach.call(g.querySelectorAll('p,span'), function (el) {
+          if (el.children.length === 0 && /^\s*gratis\s*$/i.test(el.textContent)) el.classList.add('fs-gratis');
+        });
+        box.insertBefore(g, box.firstChild);
+        break;
+      }
+    }
+    var nota = document.createElement('div');
+    nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>Envío gratis a todo el país\x3c/b> en compras desde ' + GRATIS_DESDE + '.\x3c/span>\x3c/p>';
+    box.insertBefore(nota, box.firstChild);
+  }
+  function revisar() { [].forEach.call(document.querySelectorAll(SEL), ordenar); }
+  new MutationObserver(revisar).observe(document.documentElement, { childList: true, subtree: true });
+  revisar();
+})();
