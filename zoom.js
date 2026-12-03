@@ -36,7 +36,7 @@
       '.pswp__button--close{position:absolute;left:14px;top:16px;width:44px;height:44px;margin:0;border-radius:50%;background:rgba(0,0,0,.28)!important;display:flex;align-items:center;justify-content:center}' +
       '.pswp__button--close .pswp__icn{position:static;width:24px;height:24px}' +
       '.pswp__counter{position:absolute;right:14px;top:20px;margin:0;height:auto;line-height:1;padding:9px 14px;border-radius:20px;background:rgba(0,0,0,.28);font:600 15px "DM Sans",sans-serif;opacity:1}' +
-      '.fz-puntos{position:absolute;left:0;right:0;bottom:192px;z-index:11;display:flex;justify-content:center;gap:7px;pointer-events:none}' +
+      '.fz-puntos{position:absolute;left:0;right:0;bottom:206px;z-index:11;display:flex;justify-content:center;gap:7px;pointer-events:none}' +
       '.fz-puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}' +
       '.fz-puntos i.on{background:#fff}' +
       '.fz-tarjeta{position:absolute;left:14px;right:14px;bottom:18px;display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px;border-radius:12px;background:#f5efe6;color:#1a1410;font-family:"DM Sans",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)}' +
@@ -122,7 +122,7 @@
         secondaryZoomLevel: 2.5, maxZoomLevel: 4,
         arrowPrev: false, arrowNext: false, zoom: false,
         closeTitle: 'Cerrar', errorMsg: 'No se pudo cargar la foto',
-        paddingFn: function () { return { top: 76, bottom: 210, left: 0, right: 0 }; }
+        paddingFn: function () { return { top: 76, bottom: 240, left: 0, right: 0 }; }
       });
       pswp.on('uiRegister', function () {
         /* Fondo: la misma foto, difuminada. */
