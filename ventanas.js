@@ -144,15 +144,9 @@ var stock = form.querySelector('input[name="stock"]');
 function aplicar() {
 if (sel.selectedIndex !== 0) return;
 var antes = stock ? stock.value : null;
-/* Al elegir el talle la tienda corre el carrusel a la foto de esa
-   variante: lo frenamos para que la ficha arranque en la portada. */
-var car = document.querySelector('.product-vip__carrousel');
-var sl = car && window.UIkit && UIkit.getComponent(car, 'slider');
-var mostrar = sl && sl.show;
-if (sl) sl.show = function () {};
+/* El salto del carrusel lo frena el escucha de 'change' de arriba. */
 sel.value = TALLE_INICIAL;
 sel.dispatchEvent(new Event('change', { bubbles: true }));
-if (sl) setTimeout(function () { sl.show = mostrar; }, 600);
 setTimeout(function () {
 if (stock && stock.value === antes) {
 sel.selectedIndex = 0;
