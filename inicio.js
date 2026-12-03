@@ -139,3 +139,41 @@
   new MutationObserver(revisar).observe(document.documentElement, { childList: true, subtree: true });
   revisar();
 })();
+
+/* 8. Precios sin ",00" en toda la tienda + cartel de cookies compacto */
+(function () {
+  var RE = /(\$\s?[\d.]+),00\b/g;
+  function limpiar(raiz) {
+    if (!raiz || !raiz.nodeType) return;
+    if (raiz.nodeType === 3) {
+      if (RE.test(raiz.nodeValue)) { RE.lastIndex = 0; raiz.nodeValue = raiz.nodeValue.replace(RE, '$1'); }
+      RE.lastIndex = 0;
+      return;
+    }
+    if (raiz.nodeType !== 1 || /^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(raiz.nodeName)) return;
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (n.nodeValue.indexOf(',00') < 0) continue;
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      var v = n.nodeValue.replace(RE, '$1');
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function iniciar() {
+    limpiar(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') limpiar(m.target);
+        else for (var i = 0; i < m.addedNodes.length; i++) limpiar(m.addedNodes[i]);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  var css = document.createElement('style');
+  css.textContent =
+    '.cookie-banner{padding:8px 12px!important;font-size:12px!important;line-height:1.35!important;min-height:0!important}' +
+    '.cookie-banner p,.cookie-banner span,.cookie-banner div{font-size:12px!important;line-height:1.35!important;margin:0!important}' +
+    '.cookie-banner button,.cookie-banner a.button,.cookie-banner .uk-button{padding:4px 12px!important;font-size:12px!important;line-height:1.4!important;min-height:0!important;height:auto!important}';
+  (document.head || document.documentElement).appendChild(css);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();

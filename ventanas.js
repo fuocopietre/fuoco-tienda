@@ -207,18 +207,18 @@ else ayuda();
 var AGUA = 'Cierre de acero quirúrgico · Resistente al agua';
 var MANO = 'Armada a mano a tu medida, en Buenos Aires';
 var VALOR = {
-'pulsera-de-piedra-volcanica': ['Esta piedra fue lava', 'Se enfrió tan rápido que el gas quedó atrapado adentro. Por eso es porosa y guarda tu perfume todo el día.', ['Piedra volcánica 100% natural, cuentas de 8 mm', MANO, AGUA]],
-'pulsera-de-lapislazuli': ['La piedra de Sagitario', 'Azul profundo con destellos dorados: mirar una cuenta es como asomarse al cielo de noche.', ['Lapislázuli 100% natural, cuentas de 8 mm', MANO, AGUA]],
-'pulsera-de-ojo-de-tigre': ['Movela a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Ojo de tigre 100% natural, cuentas de 8 mm', MANO, AGUA]],
-'pulsera-de-piedra-de-la-luna': ['Ninguna cuenta se repite', 'Tonos claros con inclusiones oscuras: cada cuenta tiene su propio dibujo.', ['Piedra de la luna 100% natural, cuentas de 8 mm', MANO, AGUA]],
-'collar-de-ojo-de-tigre': ['Movelo a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Ojo de tigre 100% natural, cuentas de 8 mm', 'Armado a mano, cuenta por cuenta, en Buenos Aires', AGUA]],
-'colgante-de-pirita': ['Su nombre significa fuego', 'Pyr, en griego: saca chispas al golpearla contra el metal. Brillo dorado natural, sin tratamientos.', ['Pirita 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico']],
-'colgante-de-onix-negro': ['Un espejo oscuro', 'Negro profundo, con un pulido que refleja la luz. De esas piezas que combinan con todo.', ['Ónix negro 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
-'colgante-de-onix-cielo': ['Nubes en un cielo de invierno', 'Tonos suaves con vetas que no se repiten: cada ónix cielo tiene su propio dibujo.', ['Ónix cielo 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
-'trio-de-colgantes': ['Tres piedras, una para cada día', 'Ojo de tigre, citrino y ónix cielo. Para usar juntos, ir rotando o repartir en regalos.', ['Tres piedras 100% naturales', 'Armados a mano en Buenos Aires', 'Cadenas de acero quirúrgico']],
-'combo-fuego-piedra-volcanica-ojo-de-tigre': ['Mate + brillo', 'El negro mate de la volcánica hace brillar la veta del ojo de tigre: dos pulseras que no compiten, se completan.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
-'combo-noche-obsidiana-piedra-de-la-luna': ['Oscuro + claro', 'El negro espejo de la obsidiana junto a los tonos claros de la piedra de la luna: un contraste limpio.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
-'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]]
+'pulsera-de-piedra-volcanica': ['Esta piedra fue lava', 'Se enfrió tan rápido que el gas quedó atrapado adentro. Por eso es porosa y guarda tu perfume todo el día.', ['Cuentas de piedra volcánica de 8 mm', MANO, AGUA]],
+'pulsera-de-lapislazuli': ['La piedra de Sagitario', 'Azul profundo con destellos dorados: mirar una cuenta es como asomarse al cielo de noche.', ['Cuentas de lapislázuli de 8 mm', MANO, AGUA]],
+'pulsera-de-ojo-de-tigre': ['Movela a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Cuentas de ojo de tigre de 8 mm', MANO, AGUA]],
+'pulsera-de-piedra-de-la-luna': ['Ninguna cuenta se repite', 'Tonos claros con inclusiones oscuras: cada cuenta tiene su propio dibujo.', ['Cuentas de piedra de la luna de 8 mm', MANO, AGUA]],
+'collar-de-ojo-de-tigre': ['Movelo a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Cuentas de ojo de tigre de 8 mm', 'Armado a mano, cuenta por cuenta, en Buenos Aires', AGUA]],
+'colgante-de-pirita': ['Su nombre significa fuego', 'Pyr, en griego: saca chispas al golpearla contra el metal. Brillo dorado natural, sin tratamientos.', ['Piedra elegida a mano por su forma y su brillo', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico']],
+'colgante-de-onix-negro': ['Un espejo oscuro', 'Negro profundo, con un pulido que refleja la luz. De esas piezas que combinan con todo.', ['Piedra elegida a mano por su forma y su brillo', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
+'colgante-de-onix-cielo': ['Nubes en un cielo de invierno', 'Tonos suaves con vetas que no se repiten: cada ónix cielo tiene su propio dibujo.', ['Piedra elegida a mano por su forma y su veta', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
+'trio-de-colgantes': ['Tres piedras, una para cada día', 'Ojo de tigre, citrino y ónix cielo. Para usar juntos, ir rotando o repartir en regalos.', ['Ojo de tigre, citrino y ónix cielo', 'Armados a mano en Buenos Aires', 'Cadenas de acero quirúrgico']],
+'combo-fuego-piedra-volcanica-ojo-de-tigre': ['Mate + brillo', 'El negro mate de la volcánica hace brillar la veta del ojo de tigre: dos pulseras que no compiten, se completan.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
+'combo-noche-obsidiana-piedra-de-la-luna': ['Oscuro + claro', 'El negro espejo de la obsidiana junto a los tonos claros de la piedra de la luna: un contraste limpio.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
+'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]]
 };
 var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-gancho{font-family:Syne,inherit;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;color:#c2492a;margin:0 0 4px}' +
@@ -227,7 +227,15 @@ var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-lista li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;color:#2a231e}' +
 '.fv-lista svg{flex:none;width:16px;height:16px;margin-top:1px;stroke:#c2492a;fill:none;stroke-width:2}' +
 '.fv-ahorra{display:inline-block;margin:10px 0 0;font-size:13px;font-weight:700;color:#fff;background:#c2502e;border-radius:2px;padding:3px 9px}' +
-'#fv-desc{margin:18px 0 6px}';
+'#fv-desc{margin:18px 0 6px}' +
+'.fv-natural{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:9px 12px;border:1.5px solid #c2492a;border-radius:4px;background:#fbf3ea}' +
+'.fv-natural svg{flex:none;width:30px;height:30px}' +
+'.fv-natural b{display:block;font-family:Syne,inherit;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#1a1410;line-height:1.2}' +
+'.fv-natural span{display:block;font-size:12.5px;color:#5a4e45;line-height:1.3}' +
+'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0;padding:12px 8px;border:1px solid #d9c9b8;border-radius:4px;background:#fbf6f0;text-align:center}' +
+'.fv-sello div{font-size:12px;line-height:1.3;color:#3b332d}' +
+'.fv-sello svg{display:block;margin:0 auto 5px;width:24px;height:24px;stroke:#c2492a;fill:none;stroke-width:1.6}' +
+'.fv-sello b{display:block;font-size:12.5px;color:#1a1410}';
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
 function ahorro() {
@@ -246,10 +254,31 @@ var ck = '\x3csvg viewBox="0 0 24 24">\x3cpath d="M4 12.5l5 5L20 6.5"/>\x3c/svg>
 var a = ahorro();
 var div = document.createElement('div');
 div.className = 'fv-valor';
-div.innerHTML = '\x3cp class="fv-gancho">' + esc(v[0]) + '\x3c/p>\x3cp class="fv-sub">' + esc(v[1]) + '\x3c/p>\x3cul class="fv-lista">' +
+var sello = '\x3csvg viewBox="0 0 32 32">\x3ccircle cx="16" cy="16" r="14" fill="#c2492a"/>\x3ccircle cx="16" cy="16" r="11" fill="none" stroke="#fbf3ea" stroke-width="1" stroke-dasharray="2 2"/>\x3cpath d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\x3c/svg>';
+var natural = '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>Garantizada por Fuoco. Por eso el tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
+div.innerHTML = natural + '\x3cp class="fv-gancho">' + esc(v[0]) + '\x3c/p>\x3cp class="fv-sub">' + esc(v[1]) + '\x3c/p>\x3cul class="fv-lista">' +
 v[2].map(function (l) { return '\x3cli>' + ck + esc(l) + '\x3c/li>'; }).join('') + '\x3c/ul>' +
 (a && /^(combo|trio)/.test(slug) ? '\x3cspan class="fv-ahorra">Ahorrás ' + plata(a) + ' vs. por separado\x3c/span>' : '');
 tit.parentNode.insertBefore(div, tit.nextSibling);
+selloConfianza(0);
+}
+function selloConfianza(n) {
+var btn = document.getElementById('add_to_cart-btn');
+if (!btn) return;
+if (document.querySelector('.fv-sello')) return;
+var conf = document.querySelector('#add_to_cart-form .fs-confianza');
+if (!conf && 15 > n) { setTimeout(function () { selloConfianza(n + 1); }, 200); return; }
+var ic = {
+gem: '\x3cpath d="M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 6 3-6"/>',
+shield: '\x3cpath d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>\x3cpath d="M8.5 12l2.5 2.5 4.5-5"/>',
+swap: '\x3cpath d="M4 8h14l-3-3M20 16H6l3 3"/>'
+};
+var s = document.createElement('div');
+s.className = 'fv-sello';
+s.innerHTML = [['gem', 'Piedra natural', 'garantizada'], ['shield', 'Garantía', '6 meses en cierre e hilo'], ['swap', 'Cambio de talle', 'gratis']].map(function (x) {
+return '\x3cdiv>\x3csvg viewBox="0 0 24 24">' + ic[x[0]] + '\x3c/svg>\x3cb>' + x[1] + '\x3c/b>' + x[2] + '\x3c/div>';
+}).join('');
+if (conf) conf.parentNode.insertBefore(s, conf); else btn.parentNode.insertBefore(s, btn.nextSibling);
 }
 /* Celu: la descripción (con sus ventanas) va justo debajo del botón, antes de "Combiná con". */
 function subirDescripcion(n) {
