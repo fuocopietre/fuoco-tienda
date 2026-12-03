@@ -50,7 +50,9 @@
       '.fz-botones{display:flex;gap:8px;margin-top:8px}' +
       '.fz-botones button{border:0;border-radius:8px;height:40px;font:600 15px "DM Sans",sans-serif;cursor:pointer}' +
       '.fz-carrito{width:46px;flex:none;background:rgba(194,80,46,.14);color:#c2502e;display:flex;align-items:center;justify-content:center}' +
-      '.fz-comprar{flex:1;background:#c2502e;color:#fff}';
+      '.fz-comprar{flex:1;background:#c2502e;color:#fff}' +
+      '.pswp__button--fz-compartir{position:absolute;right:10px;bottom:232px;z-index:12;width:auto;height:auto;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;opacity:1;background:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}' +
+      '.pswp__button--fz-compartir span{font:600 13px "DM Sans",sans-serif;color:#fff;white-space:nowrap}';
     document.head.appendChild(s);
   }
 
@@ -143,6 +145,19 @@
             el.innerHTML = r[1].map(function () { return '\x3ci>\x3c/i>'; }).join('');
             var marcar = function () { [].forEach.call(el.children, function (x, i) { x.className = i === ps.currIndex ? 'on' : ''; }); };
             ps.on('change', marcar); marcar();
+          }
+        });
+        /* Compartir, al costado como en Mercado Libre. */
+        pswp.ui.registerElement({
+          name: 'fz-compartir', appendTo: 'root', order: 10, isButton: true, title: 'Compartir',
+          html: '\x3csvg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">\x3cpath d="M14 5l7 6.5-7 6.5v-4c-5 0-8.5 1.5-11 5 1-5.5 4-10 11-10.5z"/>\x3c/svg>\x3cspan>Compartir\x3c/span>',
+          onClick: function (e, el) {
+            var url = location.href.split('#')[0].split('?')[0];
+            var datos = { title: d.titulo, text: d.titulo + ' · Fuoco', url: url };
+            if (navigator.share) { navigator.share(datos).catch(function () {}); return; }
+            var listo = function () { var sp = el.querySelector('span'); sp.textContent = '¡Link copiado!'; setTimeout(function () { sp.textContent = 'Compartir'; }, 1800); };
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, function () { window.open('https://wa.me/?text=' + encodeURIComponent(d.titulo + ' ' + url), '_blank'); });
+            else window.open('https://wa.me/?text=' + encodeURIComponent(d.titulo + ' ' + url), '_blank');
           }
         });
         /* Tarjeta con los detalles del producto. */
