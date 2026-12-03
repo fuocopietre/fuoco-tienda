@@ -126,6 +126,19 @@ return;
 /* Elige el talle recién cuando la tienda ya escucha el cambio
    (si no, el selector muestra 18 pero el carrito sumaría otro talle).
    Si el stock no acompaña el cambio, vuelve al talle original. */
+/* Cuando el cliente cambia el talle, la tienda salta a la foto que tiene
+   asignada esa variante (no es una foto del talle): la foto queda donde está. */
+document.addEventListener('change', function (e) {
+var t = e.target;
+if (!t || !t.matches || !t.matches('#add_to_cart-form select[name^="atributos"]')) return;
+var car = document.querySelector('.product-vip__carrousel');
+var sl = car && window.UIkit && UIkit.getComponent(car, 'slider');
+if (!sl || sl.__fsQuieto) return;
+var mostrar = sl.show;
+sl.__fsQuieto = true;
+sl.show = function () {};
+setTimeout(function () { sl.show = mostrar; sl.__fsQuieto = false; }, 600);
+}, true);
 function elegirTalle(form, sel) {
 var stock = form.querySelector('input[name="stock"]');
 function aplicar() {
