@@ -110,6 +110,23 @@
     }, 250);
   }
 
+  /* Carrusel de la ficha (UIkit): lo dejamos quieto mientras hay pellizco
+     o se está cerrando el visor, y después lo devolvemos a su foto. */
+  var bloqueo = 0, dedos = 0, sigue = false;
+  ['touchstart', 'touchend', 'touchcancel'].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      dedos = e.touches.length;
+      if (!dedos && sigue) { sigue = false; quieto(300); }
+    }, true);
+  });
+  function carrusel() { var c = document.querySelector('.product-vip__carrousel'); return c && window.UIkit && UIkit.getComponent(c, 'slider'); }
+  function quieto(ms) { bloqueo = Math.max(bloqueo, Date.now() + ms); if (dedos) sigue = true; }
+  function volverA(i) { var s = carrusel(); if (s && i >= 0 && s.index !== i) s.show(i); }
+  ['pointermove', 'pointerdown'].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      if ((p || sigue || Date.now() < bloqueo) && e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('.pswp'))) e.stopImmediatePropagation();
+    }, true);
+  });
   var abriendo = false;
   function abrir(src) {
     if (abriendo) return;
@@ -184,6 +201,10 @@
           }
         });
       });
+      /* Al cerrar (también pellizcando para achicar) los dedos todavía
+         apoyados no tienen que arrastrar el carrusel de la ficha. */
+      pswp.on('close', function () { quieto(700); });
+      pswp.on('destroy', function () { var i = pswp.currIndex; quieto(500); volverA(i); });
       pswp.init();
       abriendo = false;
     }).catch(function () { abriendo = false; });
@@ -208,7 +229,8 @@
     var m = medio(e.touches);
     c.style.transformOrigin = (m.x - r.left) + 'px ' + (m.y - r.top) + 'px';
     img.style.visibility = 'hidden';
-    p = { img: img, clon: c, fondo: f, d0: dist(e.touches), m0: m, escala: 1 };
+    var sl = carrusel();
+    p = { img: img, clon: c, fondo: f, d0: dist(e.touches), m0: m, escala: 1, idx: sl ? sl.index : -1 };
   }
   function mover(e) {
     var esc = Math.max(1, Math.min(4, dist(e.touches) / p.d0));
@@ -223,7 +245,9 @@
     q.clon.style.transition = 'transform .25s ease';
     q.clon.style.transform = 'translate(0,0) scale(1)';
     q.fondo.style.opacity = 0;
-    setTimeout(function () { q.img.style.visibility = ''; q.clon.remove(); q.fondo.remove(); }, 260);
+    quieto(500);
+    volverA(q.idx);
+    setTimeout(function () { q.img.style.visibility = ''; q.clon.remove(); q.fondo.remove(); volverA(q.idx); }, 260);
   }
 
   function enganchar() {
