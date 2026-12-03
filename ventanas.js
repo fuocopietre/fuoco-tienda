@@ -11,7 +11,7 @@ document.head.insertAdjacentHTML("beforeend","\x3cstyle>.fuoco-acc{margin:8px 0 
 (function () {
 var TEXTOS = {
 cuidados:
-'\x3cp>Te recomendamos \x3cstrong>sacártelo para bañarte\x3c/strong>: con el tiempo, el agua puede hacer que el capuchón tome un tono cobrizo.\x3c/p>',
+'\x3cp>La piedra y la cadena de acero quirúrgico son \x3cstrong>resistentes al agua\x3c/strong>. Con el tiempo, el capuchón puede tomar un tono cobrizo: es parte del metal y le da carácter a la pieza.\x3c/p>',
 entregas:
 '\x3cp>Despachamos tu pedido en \x3cstrong>2 a 10 días hábiles\x3c/strong> por Correo Argentino o Andreani, a domicilio o a sucursal, a \x3cstrong>todo el país\x3c/strong>.\x3c/p>\x3cp>\x3cstrong>Envío gratis en compras desde $80.000.\x3c/strong>\x3c/p>\x3cp>Te pasamos el número de seguimiento por mail o WhatsApp. El costo lo calculás con tu código postal, más arriba.\x3c/p>\x3cp>Si estás en CABA, también podés \x3cstrong>retirarlo sin cargo\x3c/strong> en nuestro punto de entrega en Parque Avellaneda.\x3c/p>\x3cp>\x3ca href="/envios">Ver toda la info de envíos\x3c/a>\x3c/p>',
 cambios:
