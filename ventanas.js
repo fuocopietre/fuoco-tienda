@@ -197,3 +197,75 @@ form.appendChild(w);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ayuda);
 else ayuda();
 })();
+
+/* ---------------------------------------------------------------
+   VALOR ARRIBA DEL PRECIO (03/12): gancho + bajada + 3 líneas debajo
+   del título. En el celu, la descripción sube antes de "Combiná con".
+   Pieza nueva = una entrada más en VALOR (clave = final del link).
+---------------------------------------------------------------- */
+(function () {
+var AGUA = 'Cierre de acero quirúrgico · Resistente al agua';
+var MANO = 'Armada a mano a tu medida, en Buenos Aires';
+var VALOR = {
+'pulsera-de-piedra-volcanica': ['Esta piedra fue lava', 'Se enfrió tan rápido que el gas quedó atrapado adentro. Por eso es porosa y guarda tu perfume todo el día.', ['Piedra volcánica 100% natural, cuentas de 8 mm', MANO, AGUA]],
+'pulsera-de-lapislazuli': ['La piedra de Sagitario', 'Azul profundo con destellos dorados: mirar una cuenta es como asomarse al cielo de noche.', ['Lapislázuli 100% natural, cuentas de 8 mm', MANO, AGUA]],
+'pulsera-de-ojo-de-tigre': ['Movela a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Ojo de tigre 100% natural, cuentas de 8 mm', MANO, AGUA]],
+'pulsera-de-piedra-de-la-luna': ['Ninguna cuenta se repite', 'Tonos claros con inclusiones oscuras: cada cuenta tiene su propio dibujo.', ['Piedra de la luna 100% natural, cuentas de 8 mm', MANO, AGUA]],
+'collar-de-ojo-de-tigre': ['Movelo a la luz', 'La veta dorada se mueve como la mirada de un felino. Ese brillo tiene nombre: chatoyancia.', ['Ojo de tigre 100% natural, cuentas de 8 mm', 'Armado a mano, cuenta por cuenta, en Buenos Aires', AGUA]],
+'colgante-de-pirita': ['Su nombre significa fuego', 'Pyr, en griego: saca chispas al golpearla contra el metal. Brillo dorado natural, sin tratamientos.', ['Pirita 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico']],
+'colgante-de-onix-negro': ['Un espejo oscuro', 'Negro profundo, con un pulido que refleja la luz. De esas piezas que combinan con todo.', ['Ónix negro 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
+'colgante-de-onix-cielo': ['Nubes en un cielo de invierno', 'Tonos suaves con vetas que no se repiten: cada ónix cielo tiene su propio dibujo.', ['Ónix cielo 100% natural', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
+'trio-de-colgantes': ['Tres piedras, una para cada día', 'Ojo de tigre, citrino y ónix cielo. Para usar juntos, ir rotando o repartir en regalos.', ['Tres piedras 100% naturales', 'Armados a mano en Buenos Aires', 'Cadenas de acero quirúrgico']],
+'combo-fuego-piedra-volcanica-ojo-de-tigre': ['Mate + brillo', 'El negro mate de la volcánica hace brillar la veta del ojo de tigre: dos pulseras que no compiten, se completan.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
+'combo-noche-obsidiana-piedra-de-la-luna': ['Oscuro + claro', 'El negro espejo de la obsidiana junto a los tonos claros de la piedra de la luna: un contraste limpio.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
+'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de piedra 100% natural, 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]]
+};
+var CSS = '.fv-valor{margin:6px 0 14px}' +
+'.fv-gancho{font-family:Syne,inherit;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;color:#c2492a;margin:0 0 4px}' +
+'.fv-sub{font-size:14px;line-height:1.45;color:#3b332d;margin:0 0 10px}' +
+'.fv-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}' +
+'.fv-lista li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;color:#2a231e}' +
+'.fv-lista svg{flex:none;width:16px;height:16px;margin-top:1px;stroke:#c2492a;fill:none;stroke-width:2}' +
+'.fv-ahorra{display:inline-block;margin:10px 0 0;font-size:13px;font-weight:700;color:#fff;background:#c2502e;border-radius:2px;padding:3px 9px}' +
+'#fv-desc{margin:18px 0 6px}';
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+function ahorro() {
+try {
+var s = (window.stock || [])[0];
+if (s && s.s_oferta && s.s_precio_oferta && s.s_precio > s.s_precio_oferta) return s.s_precio - s.s_precio_oferta;
+} catch (e) {}
+return 0;
+}
+function valor() {
+var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+var v = VALOR[slug], tit = document.querySelector('h1.product-vip__title');
+if (!v || !tit || document.querySelector('.fv-valor')) return;
+var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+var ck = '\x3csvg viewBox="0 0 24 24">\x3cpath d="M4 12.5l5 5L20 6.5"/>\x3c/svg>';
+var a = ahorro();
+var div = document.createElement('div');
+div.className = 'fv-valor';
+div.innerHTML = '\x3cp class="fv-gancho">' + esc(v[0]) + '\x3c/p>\x3cp class="fv-sub">' + esc(v[1]) + '\x3c/p>\x3cul class="fv-lista">' +
+v[2].map(function (l) { return '\x3cli>' + ck + esc(l) + '\x3c/li>'; }).join('') + '\x3c/ul>' +
+(a && /^(combo|trio)/.test(slug) ? '\x3cspan class="fv-ahorra">Ahorrás ' + plata(a) + ' vs. por separado\x3c/span>' : '');
+tit.parentNode.insertBefore(div, tit.nextSibling);
+}
+/* Celu: la descripción (con sus ventanas) va justo debajo del botón, antes de "Combiná con". */
+function subirDescripcion(n) {
+if (window.matchMedia && window.matchMedia('(min-width: 960px)').matches) return;
+var desc = document.querySelector('.uk-hidden\\@m .product-vip__description');
+var form = document.getElementById('add_to_cart-form');
+if (!desc || !form || document.getElementById('fv-desc')) return;
+if (!desc.querySelector('.fuoco-acc') && 15 > n) { setTimeout(function () { subirDescripcion(n + 1); }, 200); return; }
+var w = document.createElement('div');
+w.id = 'fv-desc';
+var ancla = form.parentElement && form.parentElement.classList.contains('uk-first-column') ? form.parentElement : form;
+ancla.parentNode.insertBefore(w, ancla.nextSibling);
+w.appendChild(desc);
+var d = desc.querySelector('details'); if (d) d.open = true;
+}
+function correr() { valor(); subirDescripcion(0); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
+else correr();
+})();

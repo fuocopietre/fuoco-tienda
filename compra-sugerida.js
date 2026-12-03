@@ -101,6 +101,8 @@
     '.fs-name{font-size:14px;font-weight:500;margin:0;line-height:1.25}' +
     '.fs-name a{color:inherit;text-decoration:none}' +
     '.fs-price{font-size:14px;margin:2px 0 6px}' +
+    '.fs-price .fs-antes{color:#8a7f76;font-size:13px;margin-left:4px}' +
+    '.fs-ahorra{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#c2502e;border-radius:2px;padding:2px 7px;margin:-2px 0 8px}' +
     '.fs-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}' +
     '.fs-sel{font:inherit;font-size:13px;padding:5px 6px;border:1px solid rgba(26,22,20,.3);border-radius:3px;background:#efe6d8;color:#1a1614}' +
     '.fs-btn{font:inherit;font-size:13px;font-weight:500;padding:6px 14px;border:0;border-radius:3px;background:#c2502e;color:#efe6d8;cursor:pointer}' +
@@ -250,7 +252,9 @@
       '\x3cdiv>' +
         '\x3cp class="fs-why">' + esc(c.motivo) + '\x3c/p>' +
         '\x3cp class="fs-name">\x3ca href="' + esc(c.p.url) + '">' + esc(c.p.nombre) + '\x3c/a>\x3c/p>' +
-        '\x3cp class="fs-price">' + (mismoPrecio ? '' : 'desde ') + plata(Math.min.apply(null, v.map(function (x) { return x.precio; }))) + '\x3c/p>' +
+        '\x3cp class="fs-price">' + (mismoPrecio ? '' : 'desde ') + plata(Math.min.apply(null, v.map(function (x) { return x.precio; }))) +
+          (v[0].antes > v[0].precio ? ' \x3cs class="fs-antes">' + plata(v[0].antes) + '\x3c/s>' : '') + '\x3c/p>' +
+        (v[0].antes > v[0].precio ? '\x3cp class="fs-ahorra">Ahorrás ' + plata(v[0].antes - v[0].precio) + (/^(combo|trio)/.test(c.p.slug) ? ' vs. por separado' : '') + '\x3c/p>' : '') +
         '\x3cdiv class="fs-row">' + sel + '\x3cbutton type="button" class="fs-btn">Sumar\x3c/button>\x3cspan class="fs-msg">\x3c/span>\x3c/div>' +
       '\x3c/div>\x3c/div>';
   }
@@ -328,6 +332,8 @@
       return;
     }
     var ancla = form.parentElement && form.parentElement.classList.contains('uk-first-column') ? form.parentElement : form;
+    var desc = document.getElementById('fv-desc');
+    if (desc && desc.parentNode === ancla.parentNode) ancla = desc;
     ancla.parentNode.insertBefore(caja, ancla.nextSibling);
   }
 
