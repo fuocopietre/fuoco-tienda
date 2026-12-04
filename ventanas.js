@@ -232,10 +232,12 @@ var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-natural svg{flex:none;width:30px;height:30px}' +
 '.fv-natural b{display:block;font-family:Syne,inherit;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#1a1410;line-height:1.2}' +
 '.fv-natural span{display:block;font-size:12.5px;color:#5a4e45;line-height:1.3}' +
-'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0;padding:12px 8px;border:1px solid #d9c9b8;border-radius:4px;background:#fbf6f0;text-align:center}' +
-'.fv-sello div{font-size:12px;line-height:1.3;color:#3b332d}' +
-'.fv-sello svg{display:block;margin:0 auto 5px;width:24px;height:24px;stroke:#c2492a;fill:none;stroke-width:1.6}' +
-'.fv-sello b{display:block;font-size:12.5px;color:#1a1410}';
+'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0 2px;text-align:center}' +
+'.fv-sello div{font-size:11.5px;line-height:1.25;color:#3b332d}' +
+'.fv-sello svg{display:block;margin:0 auto 6px;width:92px;height:92px;max-width:100%;color:#c2492a;overflow:visible}' +
+'.fv-sello div:nth-child(1) svg{transform:rotate(-6deg)}.fv-sello div:nth-child(2) svg{transform:rotate(4deg)}.fv-sello div:nth-child(3) svg{transform:rotate(-3deg)}' +
+'.fv-sello text{font-family:Syne,sans-serif;font-weight:700;font-size:9.6px;letter-spacing:.6px;fill:currentColor}' +
+'.fv-sello b{display:block;font-size:12px;color:#1a1410}';
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function plata(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
 function ahorro() {
@@ -275,8 +277,15 @@ swap: '\x3cpath d="M4 8h14l-3-3M20 16H6l3 3"/>'
 };
 var s = document.createElement('div');
 s.className = 'fv-sello';
-s.innerHTML = [['gem', 'Piedra natural', 'garantizada'], ['shield', 'Garantía', 'si se corta, la rearmamos'], ['swap', 'Cambio de talle', 'sin costo de armado']].map(function (x) {
-return '\x3cdiv>\x3csvg viewBox="0 0 24 24">' + ic[x[0]] + '\x3c/svg>\x3cb>' + x[1] + '\x3c/b>' + x[2] + '\x3c/div>';
+s.innerHTML = [['gem', 'PIEDRA 100% NATURAL · GARANTIZADA · ', 'Piedra natural', 'garantizada'], ['shield', 'GARANTÍA DE REARMADO · FUOCO · ', 'Garantía', 'si se corta, la rearmamos'], ['swap', 'CAMBIO DE TALLE · SIN COSTO DE ARMADO · ', 'Cambio de talle', 'sin costo de armado']].map(function (x, i) {
+var id = 'fvs' + i;
+return '\x3cdiv>\x3csvg viewBox="0 0 100 100" aria-hidden="true">' +
+'\x3ccircle cx="50" cy="50" r="48" fill="#fbf3ea" stroke="currentColor" stroke-width="2"/>' +
+'\x3ccircle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2.2"/>' +
+'\x3cpath id="' + id + '" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0" fill="none"/>' +
+'\x3ctext>\x3ctextPath href="#' + id + '" textLength="247" lengthAdjust="spacing">' + x[1] + '\x3c/textPath>\x3c/text>' +
+'\x3cg transform="translate(35 35) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ic[x[0]] + '\x3c/g>' +
+'\x3c/svg>\x3cb>' + x[2] + '\x3c/b>' + x[3] + '\x3c/div>';
 }).join('');
 if (conf) conf.parentNode.insertBefore(s, conf); else btn.parentNode.insertBefore(s, btn.nextSibling);
 }
