@@ -308,8 +308,9 @@ w.appendChild(desc);
 var d = desc.querySelector('details'); if (d) d.open = true;
 }
 /* MATERIALES (04/12): "Con qué está hecha", arriba de los sellos y del botón. */
-var PIEDRA = { 'pulsera-de-piedra-volcanica': 'Piedra volcánica', 'pulsera-de-lapislazuli': 'Lapislázuli', 'pulsera-de-ojo-de-tigre': 'Ojo de tigre', 'collar-de-ojo-de-tigre': 'Ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'Piedra de la luna', 'colgante-de-pirita': 'Pirita', 'colgante-de-onix-negro': 'Ónix negro', 'colgante-de-onix-cielo': 'Ónix cielo', 'trio-de-colgantes': 'Ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'Piedra volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'Obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'Lapislázuli y piedra de la luna' };
-var HILO = 'Hilo de alta resistencia';
+var PIEDRA = { 'pulsera-de-piedra-volcanica': 'volcánica', 'pulsera-de-lapislazuli': 'lapislázuli', 'pulsera-de-ojo-de-tigre': 'ojo de tigre', 'collar-de-ojo-de-tigre': 'ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'piedra de la luna', 'colgante-de-pirita': 'pirita', 'colgante-de-onix-negro': 'ónix negro', 'colgante-de-onix-cielo': 'ónix cielo', 'trio-de-colgantes': 'ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'lapislázuli y piedra de la luna' };
+/* Cuando Nahuel confirme el material del hilo, poner el texto acá (vacío = no se muestra la línea). */
+var HILO = '';
 function materiales(n) {
 var btn = document.getElementById('add_to_cart-btn');
 if (!btn || document.querySelector('.fv-mat')) return;
@@ -317,29 +318,32 @@ var sello = document.querySelector('.fv-sello');
 if (!sello && 15 > n) { setTimeout(function () { materiales(n + 1); }, 200); return; }
 var slug = location.pathname.replace(/\/$/, '').split('/').pop();
 var piedra = PIEDRA[slug]; if (!piedra) return;
-var colg = /^(colgante|trio)/.test(slug);
+var colg = /^(colgante|trio)/.test(slug), varias = /^(combo|trio)/.test(slug);
 var filas = colg ? [
-  ['Piedra', piedra + ' · elegida a mano por su forma'],
-  ['Capuchón', 'Con baño de níquel'],
-  ['Cadena', 'Acero quirúrgico de 60 cm · no se oxida ni pierde el color']
+  [varias ? 'Piedras' : 'Piedra', piedra],
+  [varias ? 'Capuchones' : 'Capuchón', 'baño de níquel'],
+  [varias ? 'Cadenas' : 'Cadena', 'acero quirúrgico, 60 cm']
 ] : [
-  ['Piedra', piedra + ' · cuentas de 8 mm'],
-  ['Cierre', 'Acero quirúrgico · no se oxida ni pierde el color'],
-  ['Hilo', HILO]
+  [varias ? 'Piedras' : 'Piedra', piedra + ', 8 mm'],
+  [varias ? 'Cierres' : 'Cierre', 'acero quirúrgico']
 ];
+if (!colg && HILO) filas.push(['Hilo', HILO]);
+filas.push(['Armado', 'a mano, Bs. As.']);
+var ancho = 0; filas.forEach(function (f) { ancho = Math.max(ancho, f[0].length); });
 var m = document.createElement('div');
 m.className = 'fv-mat';
-m.innerHTML = '\x3cp class="fv-mat-t">Con qué está hecha\x3c/p>' + filas.map(function (f) {
-  return '\x3cdiv>\x3cb>' + f[0] + '\x3c/b>\x3cspan>' + f[1] + '\x3c/span>\x3c/div>';
-}).join('');
+m.innerHTML = '\x3cp>Fuoco · Tu pieza\x3c/p>\x3cdiv>' + filas.map(function (f) {
+  return '\x3cspan class="fv-mat-f">\x3cspan>' + f[0] + ' ' + new Array(ancho - f[0].length + 5).join('.') + ' \x3c/span>\x3cspan>' + f[1] + '\x3c/span>\x3c/span>';
+}).join('') + '\x3c/div>\x3csmall>' + (colg ? 'Ninguna es igual a otra.' : 'Hecha a tu medida. Ninguna es igual a otra.') + '\x3c/small>';
 (sello || btn).parentNode.insertBefore(m, sello || btn);
 }
 var cssMat = document.createElement('style');
-cssMat.textContent = '.fv-mat{margin:4px 0 14px;padding:12px 14px;border:1px solid #d9c9b8;border-radius:4px;background:#fbf6f0}' +
-'.fv-mat-t{margin:0 0 8px!important;font-family:Syne,sans-serif;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#1a1410}' +
-'.fv-mat div{display:flex;gap:10px;padding:7px 0;border-top:1px solid #eadfd2;font-size:13.5px;line-height:1.35;color:#3b332d}' +
-'.fv-mat div:first-of-type{border-top:0}' +
-'.fv-mat b{flex:0 0 74px;color:#c2492a;font-weight:700}';
+cssMat.textContent = '.fv-mat{position:relative;margin:8px 0 16px 6px;padding:18px 18px 14px 40px;background:#efe4d3;border:1px solid #cdb89c;border-radius:4px 16px 16px 4px;box-shadow:2px 3px 0 #e2d3bd;transform:rotate(-1deg);font-family:"Courier New",Courier,monospace;color:#2b231d}' +
+'.fv-mat:before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#f5ede2;border:1px solid #b9a283}' +
+'.fv-mat>p{margin:0 0 8px!important;font-family:Syne,sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#1a1410}' +
+'.fv-mat>div{font-size:13px;line-height:1.55}' +
+'.fv-mat-f{display:flex}.fv-mat-f>span:first-child{white-space:pre;flex:none}' +
+'.fv-mat small{display:block;margin-top:8px;font-size:11px;color:#6b5d50}';
 (document.head || document.documentElement).appendChild(cssMat);
 function correr() { valor(); subirDescripcion(0); materiales(0); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
