@@ -284,24 +284,6 @@
       }
     }, { capture: true, passive: false });
     document.addEventListener('touchcancel', function () { if (p) terminar(); toque = null; }, true);
-    /* Deslizar fotos: si el gesto arranca más horizontal que vertical, la página no
-       se mueve hacia arriba/abajo. Si la página se movía, el navegador cortaba el
-       arrastre del carrusel y la foto volvía a la anterior ("se traba"). */
-    var gesto = null;
-    document.addEventListener('touchstart', function (e) {
-      gesto = (e.touches.length === 1 && e.target.closest && e.target.closest('.product-vip__carrousel'))
-        ? { x: e.touches[0].clientX, y: e.touches[0].clientY, h: null } : null;
-    }, { capture: true, passive: true });
-    document.addEventListener('touchmove', function (e) {
-      if (!gesto || p || e.touches.length !== 1) return;
-      if (gesto.h === null) {
-        var dx = Math.abs(e.touches[0].clientX - gesto.x), dy = Math.abs(e.touches[0].clientY - gesto.y);
-        if (dx < 3 && dy < 3) return;
-        gesto.h = dx >= dy * 0.8;
-      }
-      if (gesto.h && e.cancelable) e.preventDefault();
-    }, { capture: true, passive: false });
-    document.addEventListener('touchend', function (e) { if (!e.touches.length) gesto = null; }, true);
     /* Con mouse en pantallas chicas (o si no hubo touch), el clic también abre. */
     document.addEventListener('click', function (e) {
       if (!esMovil()) return;
