@@ -1,5 +1,7 @@
 /* Microsoft Clarity (mapas de calor y grabaciones), proyecto Fuoco */
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zjx6j412gl");
+/* Arranca después de que la página terminó de cargar, para no competir con fotos y estilos.
+   La cola (window.clarity) existe desde el principio, así que no se pierde nada. */
+(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}function luego(){(c.requestIdleCallback||function(f){setTimeout(f,200)})(go,{timeout:2000});}if(l.readyState==='complete')luego();else c.addEventListener('load',luego);})(window,document,"clarity","script","zjx6j412gl");
 
 /* =====================================================================
    FUOCO · Ajustes generales de la tienda
