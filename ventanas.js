@@ -333,7 +333,7 @@ var ancho = 0; filas.forEach(function (f) { ancho = Math.max(ancho, f[0].length)
 var m = document.createElement('div');
 m.className = 'fv-mat';
 m.innerHTML = '\x3cp>Fuoco · Tu pieza\x3c/p>\x3cdiv class="fv-mat-l">' + filas.map(function (f) {
-  return '\x3cdiv class="fv-mat-f">\x3cb>' + f[0] + ' ' + new Array(ancho - f[0].length + 5).join('.') + ' \x3c/b>\x3ci>' + f[1] + '\x3c/i>\x3c/div>';
+  return '\x3cdiv class="fv-mat-f">\x3cb>' + f[0] + ' ' + new Array(ancho - f[0].length + 4).join('.') + ' \x3c/b>\x3ci>' + f[1] + '\x3c/i>\x3c/div>';
 }).join('') + '\x3c/div>\x3csmall>' + (colg ? 'Ninguna es igual a otra.' : 'Hecha a tu medida. Ninguna es igual a otra.') + '\x3c/small>';
 (sello || btn).parentNode.insertBefore(m, sello || btn);
 }
