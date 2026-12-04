@@ -136,7 +136,9 @@ var sl = car && window.UIkit && UIkit.getComponent(car, 'slider');
 if (!sl || sl.__fsQuieto) return;
 var mostrar = sl.show;
 sl.__fsQuieto = true;
-sl.show = function () {};
+/* Solo se frena el salto a la foto de la variante (número). Los pases al
+   deslizar ('next'/'previous') siguen: si no, la foto quedaba a mitad de camino. */
+sl.show = function (i) { if (typeof i === 'number') return; return mostrar.apply(this, arguments); };
 setTimeout(function () { sl.show = mostrar; sl.__fsQuieto = false; }, 600);
 }, true);
 function elegirTalle(form, sel) {
