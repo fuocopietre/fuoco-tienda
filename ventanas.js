@@ -221,6 +221,7 @@ var VALOR = {
 'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]]
 };
 var CSS = '.fv-valor{margin:6px 0 14px}' +
+'.fv-prop{margin:-2px 0 12px;font-family:Syne,sans-serif;font-weight:600;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#c2492a}' +
 '.fv-gancho{font-family:Syne,inherit;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;color:#c2492a;margin:0 0 4px}' +
 '.fv-sub{font-size:14px;line-height:1.45;color:#3b332d;margin:0 0 10px}' +
 '.fv-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}' +
@@ -258,8 +259,9 @@ var div = document.createElement('div');
 div.className = 'fv-valor';
 var sello = '\x3csvg viewBox="0 0 32 32">\x3ccircle cx="16" cy="16" r="14" fill="#c2492a"/>\x3ccircle cx="16" cy="16" r="11" fill="none" stroke="#fbf3ea" stroke-width="1" stroke-dasharray="2 2"/>\x3cpath d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\x3c/svg>';
 var natural = '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>Garantizada por Fuoco. Por eso el tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
-div.innerHTML = natural + '\x3cp class="fv-gancho">' + esc(v[0]) + '\x3c/p>\x3cp class="fv-sub">' + esc(v[1]) + '\x3c/p>\x3cul class="fv-lista">' +
-v[2].map(function (l) { return '\x3cli>' + ck + esc(l) + '\x3c/li>'; }).join('') + '\x3c/ul>' +
+/* 04/12: Nahuel pidió sacar gancho/bajada/3 líneas de arriba; quedan propiedades + sello natural (+ ahorro en combos). VALOR queda como dato. */
+var prop = (window.FUOCO_PROP || {})[slug];
+div.innerHTML = (prop ? '\x3cp class="fv-prop">' + esc(prop) + '\x3c/p>' : '') + natural +
 (a && /^(combo|trio)/.test(slug) ? '\x3cspan class="fv-ahorra">Ahorrás ' + plata(a) + ' vs. por separado\x3c/span>' : '');
 tit.parentNode.insertBefore(div, tit.nextSibling);
 selloConfianza(0);

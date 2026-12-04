@@ -177,3 +177,45 @@
   (document.head || document.documentElement).appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+/* 9. Propiedades asociadas de cada piedra debajo del nombre (inicio, listados y ficha).
+   Mismas líneas que las tarjetas de la bolsa (tarjetas-dorso-final.md). Pieza nueva = una línea. */
+window.FUOCO_PROP = {
+  'pulsera-de-piedra-volcanica': 'Fuerza · raíz · renacer',
+  'pulsera-de-lapislazuli': 'Verdad · sabiduría · expresión',
+  'pulsera-de-ojo-de-tigre': 'Coraje · confianza · protección',
+  'collar-de-ojo-de-tigre': 'Coraje · confianza · protección',
+  'pulsera-de-piedra-de-la-luna': 'Intuición · ciclos · nuevos comienzos',
+  'colgante-de-pirita': 'Abundancia · voluntad · protección',
+  'colgante-de-onix-negro': 'Protección · firmeza · autocontrol',
+  'colgante-de-onix-cielo': 'Calma · comunicación · serenidad',
+  'trio-de-colgantes': 'Coraje · alegría · calma',
+  'combo-fuego-piedra-volcanica-ojo-de-tigre': 'Fuerza · coraje · protección',
+  'combo-noche-obsidiana-piedra-de-la-luna': 'Protección · intuición · nuevos comienzos',
+  'combo-mar-lapislazuli-piedra-de-la-luna': 'Verdad · intuición · expresión'
+};
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '.fv-prop-card{margin:2px 0 6px;font-family:Syne,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#c2492a;line-height:1.3}';
+  (document.head || document.documentElement).appendChild(css);
+  function marcar() {
+    [].forEach.call(document.querySelectorAll('.block-products-feed__product-name, .products-feed__product-name'), function (h) {
+      if (h.nextElementSibling && h.nextElementSibling.className === 'fv-prop-card') return;
+      var a = h.querySelector('a[href]') || h.closest('a[href]');
+      if (!a) return;
+      var slug = a.getAttribute('href').split('?')[0].replace(/\/$/, '').split('/').pop();
+      var p = window.FUOCO_PROP[slug];
+      if (!p) return;
+      var el = document.createElement('p');
+      el.className = 'fv-prop-card';
+      el.textContent = p;
+      h.parentNode.insertBefore(el, h.nextSibling);
+    });
+  }
+  function iniciar() {
+    marcar();
+    var t;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(marcar, 150); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
