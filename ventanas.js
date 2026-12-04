@@ -258,7 +258,7 @@ var a = ahorro();
 var div = document.createElement('div');
 div.className = 'fv-valor';
 var sello = '\x3csvg viewBox="0 0 32 32">\x3ccircle cx="16" cy="16" r="14" fill="#c2492a"/>\x3ccircle cx="16" cy="16" r="11" fill="none" stroke="#fbf3ea" stroke-width="1" stroke-dasharray="2 2"/>\x3cpath d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\x3c/svg>';
-var natural = '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>Garantizada por Fuoco. Por eso el tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
+var natural = '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>El tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
 /* 04/12: Nahuel pidió sacar gancho/bajada/3 líneas de arriba; quedan propiedades + sello natural (+ ahorro en combos). VALOR queda como dato. */
 var prop = (window.FUOCO_PROP || {})[slug];
 div.innerHTML = (prop ? '\x3cp class="fv-prop">' + esc(prop) + '\x3c/p>' : '') + natural +
