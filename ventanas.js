@@ -353,21 +353,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else correr();
 })();
 
-/* Precarga de las fotos 2 en adelante de la ficha: la tienda las baja recién al deslizar.
-   Se bajan de a una, después de que terminó de cargar la página, para no frenar la portada. */
+/* Fotos 2 en adelante de la ficha: la tienda les pone la imagen recién cuando
+   termina de deslizar (data-src), así que mientras se desliza la foto que entra
+   está vacía y aparece de golpe. Después de cargar la página les ponemos la
+   imagen nosotros, de a una, para que la foto entre deslizando junto al dedo. */
 (function () {
-  function precargar() {
-    var imgs = [].slice.call(document.querySelectorAll('.product-vip__carrousel-image'));
-    var urls = imgs.map(function (i) { return i.getAttribute('data-src') || ''; }).filter(Boolean);
+  function cargar() {
+    var imgs = [].slice.call(document.querySelectorAll('.product-vip__carrousel-image')).filter(function (i) {
+      return i.getAttribute('data-src') && !i.getAttribute('src');
+    });
     (function sig(k) {
-      if (k >= urls.length) return;
-      var im = new Image();
-      im.decoding = 'async';
-      im.onload = im.onerror = function () { sig(k + 1); };
-      im.src = urls[k];
+      if (k >= imgs.length) return;
+      var img = imgs[k];
+      if (img.getAttribute('src')) return sig(k + 1);
+      img.decoding = 'async';
+      img.addEventListener('load', function () { sig(k + 1); }, { once: true });
+      img.addEventListener('error', function () { sig(k + 1); }, { once: true });
+      img.setAttribute('src', img.getAttribute('data-src'));
     })(0);
   }
-  function luego() { setTimeout(precargar, 300); }
+  function luego() { setTimeout(cargar, 200); }
   if (document.readyState === 'complete') luego();
   else window.addEventListener('load', luego);
 })();
