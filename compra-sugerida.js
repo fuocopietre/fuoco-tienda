@@ -332,8 +332,7 @@
       return;
     }
     var ancla = form.parentElement && form.parentElement.classList.contains('uk-first-column') ? form.parentElement : form;
-    var desc = document.getElementById('fv-desc');
-    if (desc && desc.parentNode === ancla.parentNode) ancla = desc;
+    /* 04/12: en celu "Combiná con" va después del botón de WhatsApp y ANTES de la descripción (#fv-desc). */
     ancla.parentNode.insertBefore(caja, ancla.nextSibling);
   }
 

@@ -301,11 +301,47 @@ if (!desc.querySelector('.fuoco-acc') && 15 > n) { setTimeout(function () { subi
 var w = document.createElement('div');
 w.id = 'fv-desc';
 var ancla = form.parentElement && form.parentElement.classList.contains('uk-first-column') ? form.parentElement : form;
+var comb = document.getElementById('fs-ficha');
+if (comb && comb.parentNode === ancla.parentNode) ancla = comb;
 ancla.parentNode.insertBefore(w, ancla.nextSibling);
 w.appendChild(desc);
 var d = desc.querySelector('details'); if (d) d.open = true;
 }
-function correr() { valor(); subirDescripcion(0); }
+/* MATERIALES (04/12): "Con qué está hecha", arriba de los sellos y del botón. */
+var PIEDRA = { 'pulsera-de-piedra-volcanica': 'Piedra volcánica', 'pulsera-de-lapislazuli': 'Lapislázuli', 'pulsera-de-ojo-de-tigre': 'Ojo de tigre', 'collar-de-ojo-de-tigre': 'Ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'Piedra de la luna', 'colgante-de-pirita': 'Pirita', 'colgante-de-onix-negro': 'Ónix negro', 'colgante-de-onix-cielo': 'Ónix cielo', 'trio-de-colgantes': 'Ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'Piedra volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'Obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'Lapislázuli y piedra de la luna' };
+var HILO = 'Hilo de alta resistencia';
+function materiales(n) {
+var btn = document.getElementById('add_to_cart-btn');
+if (!btn || document.querySelector('.fv-mat')) return;
+var sello = document.querySelector('.fv-sello');
+if (!sello && 15 > n) { setTimeout(function () { materiales(n + 1); }, 200); return; }
+var slug = location.pathname.replace(/\/$/, '').split('/').pop();
+var piedra = PIEDRA[slug]; if (!piedra) return;
+var colg = /^(colgante|trio)/.test(slug);
+var filas = colg ? [
+  ['Piedra', piedra + ' · elegida a mano por su forma'],
+  ['Capuchón', 'Con baño de níquel'],
+  ['Cadena', 'Acero quirúrgico de 60 cm · no se oxida ni pierde el color']
+] : [
+  ['Piedra', piedra + ' · cuentas de 8 mm'],
+  ['Cierre', 'Acero quirúrgico · no se oxida ni pierde el color'],
+  ['Hilo', HILO]
+];
+var m = document.createElement('div');
+m.className = 'fv-mat';
+m.innerHTML = '\x3cp class="fv-mat-t">Con qué está hecha\x3c/p>' + filas.map(function (f) {
+  return '\x3cdiv>\x3cb>' + f[0] + '\x3c/b>\x3cspan>' + f[1] + '\x3c/span>\x3c/div>';
+}).join('');
+(sello || btn).parentNode.insertBefore(m, sello || btn);
+}
+var cssMat = document.createElement('style');
+cssMat.textContent = '.fv-mat{margin:4px 0 14px;padding:12px 14px;border:1px solid #d9c9b8;border-radius:4px;background:#fbf6f0}' +
+'.fv-mat-t{margin:0 0 8px!important;font-family:Syne,sans-serif;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#1a1410}' +
+'.fv-mat div{display:flex;gap:10px;padding:7px 0;border-top:1px solid #eadfd2;font-size:13.5px;line-height:1.35;color:#3b332d}' +
+'.fv-mat div:first-of-type{border-top:0}' +
+'.fv-mat b{flex:0 0 74px;color:#c2492a;font-weight:700}';
+(document.head || document.documentElement).appendChild(cssMat);
+function correr() { valor(); subirDescripcion(0); materiales(0); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
 else correr();
 })();
