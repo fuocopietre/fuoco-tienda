@@ -15,7 +15,7 @@ cuidados:
 entregas:
 '\x3cp>Despachamos tu pedido en \x3cstrong>2 a 10 días hábiles\x3c/strong> por Correo Argentino o Andreani, a domicilio o a sucursal, a \x3cstrong>todo el país\x3c/strong>.\x3c/p>\x3cp>\x3cstrong>Envío gratis en compras desde $80.000.\x3c/strong>\x3c/p>\x3cp>Te pasamos el número de seguimiento por mail o WhatsApp. El costo lo calculás con tu código postal, más arriba.\x3c/p>\x3cp>Si estás en CABA, también podés \x3cstrong>retirarlo sin cargo\x3c/strong> en nuestro punto de entrega en Parque Avellaneda.\x3c/p>\x3cp>\x3ca href="/envios">Ver toda la info de envíos\x3c/a>\x3c/p>',
 cambios:
-'\x3cul>\x3cli>\x3cstrong>Cambios:\x3c/strong> hasta 15 días desde que la recibís, sin uso y en su packaging original. El envío corre por tu cuenta, o traela sin cargo a Parque Avellaneda. Por única vez.\x3c/li>\x3cli>\x3cstrong>¿Te llegó otra pieza o llegó dañada?\x3c/strong> Avisanos dentro de las 48 h y te la reponemos sin costo.\x3c/li>\x3cli>\x3cstrong>Arrepentimiento:\x3c/strong> 10 días con el Botón de arrepentimiento, al pie de la tienda. La devolución la pagamos nosotros.\x3c/li>\x3c/ul>\x3cp>\x3ca href="/cambios-y-devoluciones">Ver la política completa\x3c/a>\x3c/p>'
+'\x3cul>\x3cli>\x3cstrong>Garantía de rearmado:\x3c/strong> si tu pieza se corta o se desarma, te la rearmamos sin cargo. Solo necesitamos que nos traigas todas las cuentas (o la piedra, en los colgantes).\x3c/li>\x3cli>\x3cstrong>Cambio de talle:\x3c/strong> te la rearmamos a tu medida sin costo de armado. El envío corre por tu cuenta, o traela sin cargo a Parque Avellaneda.\x3c/li>\x3cli>\x3cstrong>Cambios:\x3c/strong> hasta 15 días desde que la recibís, sin uso y en su packaging original. El envío corre por tu cuenta, o traela sin cargo a Parque Avellaneda. Por única vez.\x3c/li>\x3cli>\x3cstrong>¿Te llegó otra pieza o llegó dañada?\x3c/strong> Avisanos dentro de las 48 h y te la reponemos sin costo.\x3c/li>\x3cli>\x3cstrong>Arrepentimiento:\x3c/strong> 10 días con el Botón de arrepentimiento, al pie de la tienda. La devolución la pagamos nosotros.\x3c/li>\x3c/ul>\x3cp>\x3ca href="/cambios-y-devoluciones">Ver la política completa\x3c/a>\x3c/p>'
 };
 /* Títulos que ya vienen escritos dentro de la descripción */
 var T_DESC = /^descripci[oó]n$/i;
@@ -275,7 +275,7 @@ swap: '\x3cpath d="M4 8h14l-3-3M20 16H6l3 3"/>'
 };
 var s = document.createElement('div');
 s.className = 'fv-sello';
-s.innerHTML = [['gem', 'Piedra natural', 'garantizada'], ['shield', 'Garantía', '6 meses en cierre e hilo'], ['swap', 'Cambio de talle', 'gratis']].map(function (x) {
+s.innerHTML = [['gem', 'Piedra natural', 'garantizada'], ['shield', 'Garantía', 'si se corta, la rearmamos'], ['swap', 'Cambio de talle', 'sin costo de armado']].map(function (x) {
 return '\x3cdiv>\x3csvg viewBox="0 0 24 24">' + ic[x[0]] + '\x3c/svg>\x3cb>' + x[1] + '\x3c/b>' + x[2] + '\x3c/div>';
 }).join('');
 if (conf) conf.parentNode.insertBefore(s, conf); else btn.parentNode.insertBefore(s, btn.nextSibling);
