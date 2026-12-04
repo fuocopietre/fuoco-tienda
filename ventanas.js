@@ -232,7 +232,7 @@ var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-natural svg{flex:none;width:30px;height:30px}' +
 '.fv-natural b{display:block;font-family:Syne,inherit;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#1a1410;line-height:1.2}' +
 '.fv-natural span{display:block;font-size:12.5px;color:#5a4e45;line-height:1.3}' +
-'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0 2px;text-align:center}' +
+'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 16px;text-align:center}' +
 '.fv-sello div{font-size:11.5px;line-height:1.25;color:#3b332d}' +
 '.fv-sello svg{display:block;margin:0 auto 6px;width:92px;height:92px;max-width:100%;color:#c2492a;overflow:visible}' +
 '.fv-sello div:nth-child(1) svg{transform:rotate(-6deg)}.fv-sello div:nth-child(2) svg{transform:rotate(4deg)}.fv-sello div:nth-child(3) svg{transform:rotate(-3deg)}' +
@@ -287,7 +287,7 @@ return '\x3cdiv>\x3csvg viewBox="0 0 100 100" aria-hidden="true">' +
 '\x3cg transform="translate(35 35) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ic[x[0]] + '\x3c/g>' +
 '\x3c/svg>\x3cb>' + x[2] + '\x3c/b>' + x[3] + '\x3c/div>';
 }).join('');
-if (conf) conf.parentNode.insertBefore(s, conf); else btn.parentNode.insertBefore(s, btn.nextSibling);
+btn.parentNode.insertBefore(s, btn);
 }
 /* Celu: la descripción (con sus ventanas) va justo debajo del botón, antes de "Combiná con". */
 function subirDescripcion(n) {
