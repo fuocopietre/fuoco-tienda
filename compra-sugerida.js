@@ -34,7 +34,8 @@
     'cuarzo rosa':       ['suave'],
     'amatista':          ['agua', 'suave'],
     'pirita':            ['tierra', 'noche'],
-    'obsidiana':         ['noche']
+    'obsidiana':         ['noche'],
+    '7 chakras':         ['tierra', 'agua', 'suave']
   };
 
   /* Productos que llevan más de una piedra (la dirección es el final del link). */

@@ -218,7 +218,9 @@ var VALOR = {
 'trio-de-colgantes': ['Tres piedras, una para cada día', 'Ojo de tigre, citrino y ónix cielo. Para usar juntos, ir rotando o repartir en regalos.', ['Ojo de tigre, citrino y ónix cielo', 'Armados a mano en Buenos Aires', 'Cadenas de acero quirúrgico']],
 'combo-fuego-piedra-volcanica-ojo-de-tigre': ['Mate + brillo', 'El negro mate de la volcánica hace brillar la veta del ojo de tigre: dos pulseras que no compiten, se completan.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
 'combo-noche-obsidiana-piedra-de-la-luna': ['Oscuro + claro', 'El negro espejo de la obsidiana junto a los tonos claros de la piedra de la luna: un contraste limpio.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
-'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]]
+'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
+'pulsera-de-obsidiana': ['Fuego detenido', 'Lava que se enfrió tan rápido que no llegó a cristalizar: por eso tiene ese negro de espejo.', ['Cuentas de obsidiana de 8 mm', MANO, AGUA]],
+'pulsera-7-chakras': ['Un arcoíris en la muñeca', 'Siete piedras, siete colores: del rojo de la tierra al violeta del cielo, en una sola vuelta.', ['Siete piedras de colores, cuentas de 8 mm', MANO, AGUA]],
 };
 var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-prop{margin:-2px 0 12px;font-family:Syne,sans-serif;font-weight:600;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#c2492a}' +
@@ -258,7 +260,8 @@ var a = ahorro();
 var div = document.createElement('div');
 div.className = 'fv-valor';
 var sello = '\x3csvg viewBox="0 0 32 32">\x3ccircle cx="16" cy="16" r="14" fill="#c2492a"/>\x3ccircle cx="16" cy="16" r="11" fill="none" stroke="#fbf3ea" stroke-width="1" stroke-dasharray="2 2"/>\x3cpath d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\x3c/svg>';
-var natural = '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>El tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
+var SIN_NATURAL = { 'pulsera-7-chakras': 1 };
+var natural = SIN_NATURAL[slug] ? '' : '\x3cdiv class="fv-natural">' + sello + '\x3cdiv>\x3cb>Piedra 100% natural\x3c/b>\x3cspan>El tono y la veta cambian en cada pieza.\x3c/span>\x3c/div>\x3c/div>';
 /* 04/12: Nahuel pidió sacar gancho/bajada/3 líneas de arriba; quedan propiedades + sello natural (+ ahorro en combos). VALOR queda como dato. */
 var prop = (window.FUOCO_PROP || {})[slug];
 div.innerHTML = (prop ? '\x3cp class="fv-prop">' + esc(prop) + '\x3c/p>' : '') + natural +
@@ -279,7 +282,8 @@ swap: '\x3cpath d="M4 8h14l-3-3M20 16H6l3 3"/>'
 };
 var s = document.createElement('div');
 s.className = 'fv-sello';
-s.innerHTML = [['gem', 'PIEDRA 100% NATURAL · GARANTIZADA · ', 'Piedra natural', 'garantizada'], ['shield', 'GARANTÍA DE REARMADO · FUOCO · ', 'Garantía', 'si se corta, la rearmamos'], ['swap', 'CAMBIO DE TALLE · SIN COSTO DE ARMADO · ', 'Cambio de talle', 'sin costo de armado']].map(function (x, i) {
+var sinNat = /\/pulsera-7-chakras\/?$/.test(location.pathname);
+s.innerHTML = [sinNat ? ['gem', 'HECHA A MANO · BUENOS AIRES · FUOCO · ', 'Hecha a mano', 'en Buenos Aires'] : ['gem', 'PIEDRA 100% NATURAL · GARANTIZADA · ', 'Piedra natural', 'garantizada'], ['shield', 'GARANTÍA DE REARMADO · FUOCO · ', 'Garantía', 'si se corta, la rearmamos'], ['swap', 'CAMBIO DE TALLE · SIN COSTO DE ARMADO · ', 'Cambio de talle', 'sin costo de armado']].map(function (x, i) {
 var id = 'fvs' + i;
 return '\x3cdiv>\x3csvg viewBox="0 0 100 100" aria-hidden="true">' +
 '\x3ccircle cx="50" cy="50" r="48" fill="#fbf3ea" stroke="currentColor" stroke-width="2"/>' +
@@ -308,7 +312,7 @@ w.appendChild(desc);
 var d = desc.querySelector('details'); if (d) d.open = true;
 }
 /* MATERIALES (04/12): "Con qué está hecha", arriba de los sellos y del botón. */
-var PIEDRA = { 'pulsera-de-piedra-volcanica': 'volcánica', 'pulsera-de-lapislazuli': 'lapislázuli', 'pulsera-de-ojo-de-tigre': 'ojo de tigre', 'collar-de-ojo-de-tigre': 'ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'piedra de la luna', 'colgante-de-pirita': 'pirita', 'colgante-de-onix-negro': 'ónix negro', 'colgante-de-onix-cielo': 'ónix cielo', 'trio-de-colgantes': 'ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'lapislázuli y piedra de la luna' };
+var PIEDRA = { 'pulsera-de-piedra-volcanica': 'volcánica', 'pulsera-de-lapislazuli': 'lapislázuli', 'pulsera-de-ojo-de-tigre': 'ojo de tigre', 'collar-de-ojo-de-tigre': 'ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'piedra de la luna', 'colgante-de-pirita': 'pirita', 'colgante-de-onix-negro': 'ónix negro', 'colgante-de-onix-cielo': 'ónix cielo', 'pulsera-de-obsidiana': 'obsidiana', 'pulsera-7-chakras': 'siete piedras de colores', 'trio-de-colgantes': 'ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'lapislázuli y piedra de la luna' };
 /* Cuando Nahuel confirme el material del hilo, poner el texto acá (vacío = no se muestra la línea). */
 var HILO = '';
 function materiales(n) {
