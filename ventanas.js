@@ -321,7 +321,6 @@ var piedra = PIEDRA[slug]; if (!piedra) return;
 var colg = /^(colgante|trio)/.test(slug), varias = /^(combo|trio)/.test(slug);
 var filas = colg ? [
   [varias ? 'Piedras' : 'Piedra', piedra],
-  [varias ? 'Capuchones' : 'Capuchón', 'baño de níquel'],
   [varias ? 'Cadenas' : 'Cadena', 'acero quirúrgico, 60 cm']
 ] : [
   [varias ? 'Piedras' : 'Piedra', piedra + ', 8 mm'],
