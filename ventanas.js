@@ -333,7 +333,7 @@ var ancho = 0; filas.forEach(function (f) { ancho = Math.max(ancho, f[0].length)
 var m = document.createElement('div');
 m.className = 'fv-mat';
 m.innerHTML = '\x3cp>Fuoco · Tu pieza\x3c/p>\x3cdiv>' + filas.map(function (f) {
-  return '\x3cspan class="fv-mat-f">\x3cspan>' + f[0] + ' ' + new Array(ancho - f[0].length + 5).join('.') + ' \x3c/span>\x3cspan>' + f[1] + '\x3c/span>\x3c/span>';
+  return '\x3cdiv class="fv-mat-f">\x3cb>' + f[0] + ' ' + new Array(ancho - f[0].length + 5).join('.') + ' \x3c/b>\x3ci>' + f[1] + '\x3c/i>\x3c/div>';
 }).join('') + '\x3c/div>\x3csmall>' + (colg ? 'Ninguna es igual a otra.' : 'Hecha a tu medida. Ninguna es igual a otra.') + '\x3c/small>';
 (sello || btn).parentNode.insertBefore(m, sello || btn);
 }
@@ -341,9 +341,9 @@ var cssMat = document.createElement('style');
 cssMat.textContent = '.fv-mat{position:relative;margin:8px 0 16px 6px;padding:18px 18px 14px 40px;background:#efe4d3;border:1px solid #cdb89c;border-radius:4px 16px 16px 4px;box-shadow:2px 3px 0 #e2d3bd;transform:rotate(-1deg);font-family:"Courier New",Courier,monospace;color:#2b231d}' +
 '.fv-mat:before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#f5ede2;border:1px solid #b9a283}' +
 '.fv-mat>p{margin:0 0 8px!important;font-family:Syne,sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#1a1410}' +
-'.fv-mat>div{font-size:13px;line-height:1.55}' +
-'.fv-mat-f{display:flex}.fv-mat-f>span:first-child{white-space:pre;flex:none}' +
-'.fv-mat small{display:block;margin-top:8px;font-size:11px;color:#6b5d50}';
+'.fv-mat>div{font-size:13px;line-height:1.55;font-family:"Courier New",Courier,monospace!important}' +
+'.fv-mat .fv-mat-f{display:flex!important;align-items:baseline}.fv-mat-f b,.fv-mat-f i{font:inherit!important;color:inherit;font-style:normal!important;font-weight:400!important}.fv-mat-f b{white-space:pre;flex:none}' +
+'.fv-mat small{display:block;margin-top:8px;font-family:"Courier New",Courier,monospace!important;font-size:11px;color:#6b5d50}';
 (document.head || document.documentElement).appendChild(cssMat);
 function correr() { valor(); subirDescripcion(0); materiales(0); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
