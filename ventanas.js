@@ -352,3 +352,22 @@ function correr() { valor(); subirDescripcion(0); materiales(0); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
 else correr();
 })();
+
+/* Precarga de las fotos 2 en adelante de la ficha: la tienda las baja recién al deslizar.
+   Se bajan de a una, después de que terminó de cargar la página, para no frenar la portada. */
+(function () {
+  function precargar() {
+    var imgs = [].slice.call(document.querySelectorAll('.product-vip__carrousel-image'));
+    var urls = imgs.map(function (i) { return i.getAttribute('data-src') || ''; }).filter(Boolean);
+    (function sig(k) {
+      if (k >= urls.length) return;
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = im.onerror = function () { sig(k + 1); };
+      im.src = urls[k];
+    })(0);
+  }
+  function luego() { setTimeout(precargar, 300); }
+  if (document.readyState === 'complete') luego();
+  else window.addEventListener('load', luego);
+})();
