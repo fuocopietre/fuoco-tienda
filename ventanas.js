@@ -222,6 +222,7 @@ var VALOR = {
 'combo-noche-obsidiana-piedra-de-la-luna': ['Oscuro + claro', 'El negro espejo de la obsidiana junto a los tonos claros de la piedra de la luna: un contraste limpio.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
 'combo-mar-lapislazuli-piedra-de-la-luna': ['Color + neutro', 'El azul profundo del lapislázuli brilla más al lado de la piedra de la luna, clara y suave.', ['Dos pulseras de cuentas de 8 mm', 'Armadas a mano a tu medida, en Buenos Aires', AGUA]],
 'pulsera-de-obsidiana': ['Fuego detenido', 'Lava que se enfrió tan rápido que no llegó a cristalizar: por eso tiene ese negro de espejo.', ['Cuentas de obsidiana de 8 mm', MANO, AGUA]],
+'colgante-de-amatista': ['Su nombre significa "no ebrio"', 'Los griegos tallaban copas de amatista para no perder la lucidez. Violeta natural, con su propio degradé.', ['Piedra elegida a mano por su color y su transparencia', 'Armado a mano en Buenos Aires', 'Cadena de acero quirúrgico de 60 cm']],
 'pulsera-7-chakras': ['Un arcoíris en la muñeca', 'Siete piedras, siete colores: del rojo de la tierra al violeta del cielo, en una sola vuelta.', ['Siete piedras de colores, cuentas de 8 mm', MANO, AGUA]],
 };
 var CSS = '.fv-valor{margin:6px 0 14px}' +
@@ -314,7 +315,7 @@ w.appendChild(desc);
 var d = desc.querySelector('details'); if (d) d.open = true;
 }
 /* MATERIALES (04/12): "Con qué está hecha", arriba de los sellos y del botón. */
-var PIEDRA = { 'pulsera-de-piedra-volcanica': 'volcánica', 'pulsera-de-lapislazuli': 'lapislázuli', 'pulsera-de-ojo-de-tigre': 'ojo de tigre', 'collar-de-ojo-de-tigre': 'ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'piedra de la luna', 'colgante-de-pirita': 'pirita', 'colgante-de-onix-negro': 'ónix negro', 'colgante-de-onix-cielo': 'ónix cielo', 'pulsera-de-obsidiana': 'obsidiana', 'pulsera-7-chakras': 'siete piedras de colores', 'trio-de-colgantes': 'ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'lapislázuli y piedra de la luna' };
+var PIEDRA = { 'pulsera-de-piedra-volcanica': 'volcánica', 'pulsera-de-lapislazuli': 'lapislázuli', 'pulsera-de-ojo-de-tigre': 'ojo de tigre', 'collar-de-ojo-de-tigre': 'ojo de tigre', 'pulsera-de-piedra-de-la-luna': 'piedra de la luna', 'colgante-de-pirita': 'pirita', 'colgante-de-onix-negro': 'ónix negro', 'colgante-de-onix-cielo': 'ónix cielo', 'pulsera-de-obsidiana': 'obsidiana', 'pulsera-7-chakras': 'siete piedras de colores', 'trio-de-colgantes': 'ojo de tigre, citrino y ónix cielo', 'combo-fuego-piedra-volcanica-ojo-de-tigre': 'volcánica y ojo de tigre', 'combo-noche-obsidiana-piedra-de-la-luna': 'obsidiana y piedra de la luna', 'combo-mar-lapislazuli-piedra-de-la-luna': 'lapislázuli y piedra de la luna', 'colgante-de-amatista': 'amatista' };
 /* Cuando Nahuel confirme el material del hilo, poner el texto acá (vacío = no se muestra la línea). */
 var HILO = '';
 function materiales(n) {

@@ -196,7 +196,8 @@ window.FUOCO_PROP = {
   'combo-noche-obsidiana-piedra-de-la-luna': 'Protección · intuición · nuevos comienzos',
   'combo-mar-lapislazuli-piedra-de-la-luna': 'Verdad · intuición · expresión',
   'pulsera-de-obsidiana': 'Protección · verdad · autoconocimiento',
-  'pulsera-7-chakras': 'Equilibrio · energía · armonía'
+  'pulsera-7-chakras': 'Equilibrio · energía · armonía',
+  'colgante-de-amatista': 'Calma · intuición · claridad mental'
 };
 (function () {
   var css = document.createElement('style');
