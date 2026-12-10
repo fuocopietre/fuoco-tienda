@@ -13,7 +13,7 @@ var TEXTOS = {
 cuidados:
 '\x3cp>La piedra y la cadena de acero quirúrgico son \x3cstrong>resistentes al agua\x3c/strong>. Con el tiempo, el capuchón puede tomar un tono cobrizo: es parte del metal y le da carácter a la pieza.\x3c/p>',
 entregas:
-'\x3cp>Despachamos tu pedido en \x3cstrong>hasta 5 días hábiles\x3c/strong> desde la compra, por Correo Argentino o Andreani, a domicilio o a sucursal, a \x3cstrong>todo el país\x3c/strong>.\x3c/p>\x3cp>\x3cstrong>Envío gratis en compras desde $80.000.\x3c/strong>\x3c/p>\x3cp>Te pasamos el número de seguimiento por mail o WhatsApp. El costo lo calculás con tu código postal, más arriba.\x3c/p>\x3cp>Si estás en CABA, también podés \x3cstrong>retirarlo sin cargo\x3c/strong> en nuestro punto de entrega en Parque Avellaneda.\x3c/p>\x3cp>\x3ca href="/envios">Ver toda la info de envíos\x3c/a>\x3c/p>',
+'\x3cp>Despachamos tu pedido en \x3cstrong>hasta 5 días hábiles\x3c/strong> desde la compra, por Correo Argentino o Andreani, a domicilio o a sucursal, a \x3cstrong>todo el país\x3c/strong>.\x3c/p>\x3cp>\x3cstrong>Envío gratis llevando 2 o más piezas o cualquier combo.\x3c/strong>\x3c/p>\x3cp>Te pasamos el número de seguimiento por mail o WhatsApp. El costo lo calculás con tu código postal, más arriba.\x3c/p>\x3cp>Si estás en CABA, también podés \x3cstrong>retirarlo sin cargo\x3c/strong> en nuestro punto de entrega en Parque Avellaneda.\x3c/p>\x3cp>\x3ca href="/envios">Ver toda la info de envíos\x3c/a>\x3c/p>',
 cambios:
 '\x3cul>\x3cli>\x3cstrong>Garantía de rearmado:\x3c/strong> si tu pieza se corta o se desarma, te la rearmamos sin cargo. Solo necesitamos que nos traigas todas las cuentas (o la piedra, en los colgantes).\x3c/li>\x3cli>\x3cstrong>Cambio de talle:\x3c/strong> te la rearmamos a tu medida sin costo de armado. El envío lo pagamos mitad y mitad: vos una parte y nosotros la otra. También podés traerla sin cargo a Parque Avellaneda.\x3c/li>\x3cli>\x3cstrong>Cambios:\x3c/strong> hasta 15 días desde que la recibís, sin uso y en su packaging original. El envío corre por tu cuenta, o traela sin cargo a Parque Avellaneda. Por única vez.\x3c/li>\x3cli>\x3cstrong>¿Te llegó otra pieza o llegó dañada?\x3c/strong> Avisanos dentro de las 48 h y te la reponemos sin costo.\x3c/li>\x3cli>\x3cstrong>Arrepentimiento:\x3c/strong> 10 días con el Botón de arrepentimiento, al pie de la tienda. La devolución la pagamos nosotros.\x3c/li>\x3c/ul>\x3cp>\x3ca href="/cambios-y-devoluciones">Ver la política completa\x3c/a>\x3c/p>'
 };
@@ -110,7 +110,7 @@ else correr();
 (function () {
 var TALLE_INICIAL = '18 cm';
 var WHATSAPP = '5491166052393';
-var CONFIANZA = 'Hecha a mano en Buenos Aires · Despacho en hasta 5 días hábiles\x3cbr>Envío gratis desde $80.000 · Cambios hasta 15 días';
+var CONFIANZA = 'Hecha a mano en Buenos Aires · Despacho en hasta 5 días hábiles\x3cbr>Envío gratis llevando 2 o más piezas · Cambios hasta 15 días';
 function abrirMedidas(e) {
 e.preventDefault();
 var dets = document.querySelectorAll('.fuoco-acc details');

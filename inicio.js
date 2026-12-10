@@ -19,7 +19,7 @@
    ===================================================================== */
 (function () {
   var DOMINIO_VIEJO = /^https?:\/\/fuocopietre\.empretienda\.com\.ar/i;
-  var ANUNCIOS = ['10% OFF pagando con transferencia', 'Envío gratis desde $80.000'];
+  var ANUNCIOS = ['ENVÍO GRATIS LLEVANDO 2 O MÁS PIEZAS (O EN CUALQUIER COMBO) · 10% OFF TRANSFERENCIA'];
   var WHATSAPP = '5491166052393';
 
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
@@ -106,10 +106,9 @@
 /* =====================================================================
    Resultados de "Calculá el costo de envío" (ficha y carrito):
    - El punto de retiro (gratis) va primero y resaltado.
-   - Arriba de las opciones, recordatorio del envío gratis desde $80.000.
+   - Arriba de las opciones, recordatorio del envío gratis (2 o más piezas o un combo).
    ===================================================================== */
 (function () {
-  var GRATIS_DESDE = '$80.000';
   var SEL = '.product-vip__shipping-results,.cart-sidenav_shipment-results';
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
     '.fs-envio-nota{display:flex;gap:10px;align-items:center;margin:0 0 4px!important;padding:10px 12px;border-radius:4px;background:rgba(46,125,79,.09);color:#2e7d4f;font:500 14px/1.35 "DM Sans",sans-serif}' +
@@ -134,7 +133,7 @@
       }
     }
     var nota = document.createElement('div');
-    nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>Envío gratis a todo el país\x3c/b> en compras desde ' + GRATIS_DESDE + '.\x3c/span>\x3c/p>';
+    nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>Envío gratis a todo el país\x3c/b> llevando 2 o más piezas o un combo.\x3c/span>\x3c/p>';
     box.insertBefore(nota, box.firstChild);
   }
   function revisar() { [].forEach.call(document.querySelectorAll(SEL), ordenar); }

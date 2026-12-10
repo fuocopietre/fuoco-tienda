@@ -11,8 +11,8 @@
 
   /* ============================ AJUSTES ============================ */
   var AJUSTES = {
-    envioGratisDesde: 80000,   // monto para el envío gratis
-    cupon: 'MASDE2PRODUCTOS',  // código del cupón de 2 piezas. Vacío = apagado.
+    envioGratisDesde: 43500,   // monto para el envío gratis (= mínimo de Emprepack/Correo; 2 piezas o un combo lo pasan)
+    cupon: '',                 // código del cupón de 2 piezas. Vacío = apagado. (MASDE2PRODUCTOS pausado 10/12)
     cuponMonto: 3000,          // lo que descuenta el cupón (solo para el texto)
     sugerenciasFicha: 3,       // cuántas piezas mostrar en la ficha
     sugerenciasCarrito: 2,     // cuántas mostrar en el carrito
@@ -364,7 +364,7 @@
     var falta = AJUSTES.envioGratisDesde - total;
     var pct = Math.max(4, Math.min(100, total / AJUSTES.envioGratisDesde * 100));
     var barra = '\x3cdiv class="fs-bar' + (falta > 0 ? '' : ' fs-listo') + '">\x3cp>' + (falta > 0
-      ? 'Te faltan \x3cb>' + plata(falta) + '\x3c/b> para el \x3cb>envío gratis\x3c/b>.'
+      ? 'Llevando \x3cb>2 o más piezas\x3c/b> el \x3cb>envío te sale gratis\x3c/b>.'
       : '¡Listo! Tu pedido tiene \x3cb>envío gratis\x3c/b>.') +
       '\x3c/p>\x3cdiv class="fs-track">\x3cdiv class="fs-fill" style="width:' + pct + '%">\x3c/div>\x3c/div>\x3c/div>';
     /* Descuentos aplicados y cuánto queda con transferencia (sin el envío). */
