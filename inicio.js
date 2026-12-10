@@ -19,7 +19,7 @@
    ===================================================================== */
 (function () {
   var DOMINIO_VIEJO = /^https?:\/\/fuocopietre\.empretienda\.com\.ar/i;
-  var ANUNCIOS = ['ENVÍO GRATIS LLEVANDO 2 O MÁS PIEZAS (O EN CUALQUIER COMBO) · 10% OFF TRANSFERENCIA'];
+  var ANUNCIOS = ['1 pieza: envío a sucursal Andreani $3.500 · 2 o más: envío gratis · 10% OFF transferencia'];
   var WHATSAPP = '5491166052393';
 
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
@@ -133,7 +133,7 @@
       }
     }
     var nota = document.createElement('div');
-    nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>Envío gratis a todo el país\x3c/b> llevando 2 o más piezas o un combo.\x3c/span>\x3c/p>';
+    nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>1 pieza: sucursal Andreani $3.500.\x3c/b> Llevando 2 o más piezas o un combo, \x3cb>el envío es gratis\x3c/b>.\x3c/span>\x3c/p>';
     box.insertBefore(nota, box.firstChild);
   }
   function revisar() { [].forEach.call(document.querySelectorAll(SEL), ordenar); }
