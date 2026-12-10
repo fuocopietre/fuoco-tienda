@@ -115,6 +115,8 @@
     '.fs-envio-nota b{font-weight:700}' +
     '.fs-retiro ul{border:1.5px solid #2e7d4f!important;background:rgba(46,125,79,.04)}' +
     '.fs-retiro .fs-gratis{color:#2e7d4f;font-weight:700;text-transform:uppercase;letter-spacing:.04em}' +
+    '.fs-andreani{position:relative;outline:2px solid #2e7d4f;outline-offset:-2px;border-radius:4px;background:rgba(46,125,79,.06)}' +
+    '.fs-fav{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2e7d4f;color:#fff;font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}' +
     '\x3c/style>');
   function ordenar(box) {
     if (box.getAttribute('data-fs-envio')) return;
@@ -132,6 +134,15 @@
         break;
       }
     }
+    /* Andreani: recuadro verde, primero en su lista y tarjetita "Opción favorita". */
+    [].forEach.call(box.querySelectorAll('li'), function (li) {
+      var img = li.querySelector('img');
+      if (!img || !/andreani/i.test(img.src) || li.classList.contains('fs-andreani')) return;
+      li.classList.add('fs-andreani');
+      var tit = li.querySelector('[class*="info-title"]') || li.querySelector('p');
+      if (tit) tit.insertAdjacentHTML('beforeend', '\x3cspan class="fs-fav">Opción favorita\x3c/span>');
+      if (li.parentElement) li.parentElement.insertBefore(li, li.parentElement.firstChild);
+    });
     var nota = document.createElement('div');
     nota.innerHTML = '\x3cp class="fs-envio-nota">\x3ci class="fas fa-truck">\x3c/i>\x3cspan>\x3cb>1 pieza: sucursal Andreani $3.500.\x3c/b> Llevando 2 o más piezas o un combo, \x3cb>el envío es gratis\x3c/b>.\x3c/span>\x3c/p>';
     box.insertBefore(nota, box.firstChild);
