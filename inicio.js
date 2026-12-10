@@ -19,7 +19,7 @@
    ===================================================================== */
 (function () {
   var DOMINIO_VIEJO = /^https?:\/\/fuocopietre\.empretienda\.com\.ar/i;
-  var ANUNCIOS = ['1 pieza: envío a sucursal Andreani $3.500 · 2 o más: envío gratis · 10% OFF transferencia'];
+  var ANUNCIOS = ['1 pieza: envío a sucursal Andreani $3.500 · 10% OFF por transferencia', '2 piezas o más (o un combo): envío gratis · 10% OFF por transferencia'];
   var WHATSAPP = '5491166052393';
 
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
