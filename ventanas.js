@@ -68,6 +68,7 @@ seccion('Descripción', desc.join(''), true) +
 (esColgante() ? seccion('Cuidados', TEXTOS.cuidados, false) : '') +
 seccion('Entregas', TEXTOS.entregas, false) +
 seccion('Cambios y devoluciones', TEXTOS.cambios, false) +
+(window.FUOCO_FAQ ? seccion('Preguntas frecuentes', window.FUOCO_FAQ.map(function (q) { return '\x3cp>\x3cstrong>' + q[0] + '\x3c/strong>\x3cbr>' + q[1] + '\x3c/p>'; }).join(''), false) : '') +
 '\x3c/div>';
 cont.innerHTML = html;
 /* El video arranca solo al abrir la ventana y se pausa al cerrarla. */
@@ -239,9 +240,9 @@ var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-natural svg{flex:none;width:30px;height:30px}' +
 '.fv-natural b{display:block;font-family:Syne,inherit;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#1a1410;line-height:1.2}' +
 '.fv-natural span{display:block;font-size:12.5px;color:#5a4e45;line-height:1.3}' +
-'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 16px;text-align:center}' +
+'.fv-sello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:18px 0 8px;text-align:center}' +
 '.fv-sello div{font-size:11.5px;line-height:1.25;color:#3b332d}' +
-'.fv-sello svg{display:block;margin:0 auto 6px;width:92px;height:92px;max-width:100%;color:#c2492a;overflow:visible}' +
+'.fv-sello svg{display:block;margin:0 auto 6px;width:76px;height:76px;max-width:100%;color:#c2492a;overflow:visible}' +
 '.fv-sello div:nth-child(1) svg{transform:rotate(-6deg)}.fv-sello div:nth-child(2) svg{transform:rotate(4deg)}.fv-sello div:nth-child(3) svg{transform:rotate(-3deg)}' +
 '.fv-sello text{font-family:Syne,sans-serif;font-weight:700;font-size:9.6px;letter-spacing:.6px;fill:currentColor}' +
 '.fv-sello b{display:block;font-size:12px;color:#1a1410}';
@@ -298,7 +299,8 @@ return '\x3cdiv>\x3csvg viewBox="0 0 100 100" aria-hidden="true">' +
 '\x3cg transform="translate(35 35) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ic[x[0]] + '\x3c/g>' +
 '\x3c/svg>\x3cb>' + x[2] + '\x3c/b>' + x[3] + '\x3c/div>';
 }).join('');
-btn.parentNode.insertBefore(s, btn);
+/* 11/12: los sellos van debajo del botón, después de las líneas de envío. */
+conf ? conf.parentNode.insertBefore(s, conf.nextSibling) : btn.parentNode.insertBefore(s, btn.nextSibling);
 }
 /* Celu: la descripción (con sus ventanas) va justo debajo del botón, antes de "Combiná con". */
 function subirDescripcion(n) {
@@ -380,4 +382,43 @@ else correr();
   function luego() { setTimeout(cargar, 200); }
   if (document.readyState === 'complete') luego();
   else window.addEventListener('load', luego);
+})();
+
+
+/* =====================================================================
+   AUDITORÍA (11/12) · Celu: botón de compra fijo abajo.
+   Aparece cuando el botón "Agregar al carrito" sale de la pantalla y
+   toca el botón real (así respeta el talle elegido y los avisos).
+   ===================================================================== */
+(function () {
+  var btn = document.getElementById('add_to_cart-btn');
+  if (!btn) return;
+  var css = document.createElement('style');
+  css.textContent = '.fa-fijo{position:fixed;left:0;right:0;bottom:0;z-index:900;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#efe6d8;border-top:1px solid rgba(26,20,16,.15);box-shadow:0 -4px 14px rgba(26,20,16,.08);transform:translateY(110%);transition:transform .25s}' +
+    '.fa-fijo.on{transform:none}.fa-fijo div{flex:1;min-width:0;font:400 12px/1.3 "DM Sans",sans-serif;color:#3b332d}' +
+    '.fa-fijo div b{display:block;font-size:16px;color:#1a1410}' +
+    '.fa-fijo button{flex:none;border:0;border-radius:2px;padding:13px 18px;background:#c2502e;color:#efe6d8;font:600 14px/1 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}' +
+    '@media(max-width:959px){.fa-fijo{display:flex}}';
+  document.head.appendChild(css);
+  function precio() {
+    var p = document.querySelector('.product-vip__price, [class*="product-vip__price"]');
+    var t = p ? p.textContent : '';
+    var m = t.match(/\$\s?[\d.]+/g);
+    return m ? m[m.length - 1].replace(/\s/g, '') : '';
+  }
+  var bar = document.createElement('div');
+  bar.className = 'fa-fijo';
+  bar.innerHTML = '\x3cdiv>\x3cb>' + precio() + '\x3c/b>10% OFF por transferencia\x3c/div>\x3cbutton type="button">Agregar al carrito\x3c/button>';
+  bar.querySelector('button').addEventListener('click', function () { btn.click(); });
+  document.body.appendChild(bar);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var fuera = !en[0].isIntersecting;
+      bar.classList.toggle('on', fuera);
+      document.documentElement.classList.toggle('fa-fijo-on', fuera);
+    }).observe(btn);
+  }
+  var css2 = document.createElement('style');
+  css2.textContent = '@media(max-width:959px){html.fa-fijo-on [class*="whatsapp"][class*="float"],html.fa-fijo-on .whatsapp-button{bottom:84px!important}}';
+  document.head.appendChild(css2);
 })();

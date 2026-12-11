@@ -23,13 +23,13 @@
   var WHATSAPP = '5491166052393';
 
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
-    '.products-feed__product-additional{display:none!important}' +
+    '.products-feed__product-additional,.block-products-feed__product-additional{display:none!important}' +
     /* Inicio en PC: los bloques imagen + texto dejaban 140 px vacíos entre sí. */
     /* Banner del inicio en el celu: más alto y recortado desde la izquierda, donde está el texto. */
     '@media (max-width:639px){.block-carrousel__image{width:100%;height:62vw;object-fit:cover;object-position:0 50%}}' +
     '@media (min-width:960px){.block-composed-images-text{padding-top:30px!important;padding-bottom:30px!important}}' +
-    '.header-announcement__text{transition:opacity .35s}' +
-    '.header-announcement__text.fu-out{opacity:0}' +
+    '.header-announcement__text{transition:opacity .25s}' +
+    '.header-announcement__text.fu-out{opacity:.25}' +
     '\x3c/style>');
 
   function anuncios() {
@@ -44,7 +44,7 @@
         i = (i + 1) % ANUNCIOS.length;
         p.textContent = ANUNCIOS[i];
         p.classList.remove('fu-out');
-      }, 350);
+      }, 250);
     }, 4000);
   }
 
@@ -286,4 +286,112 @@ window.FUOCO_PROP = {
   var t;
   new MutationObserver(function () { clearTimeout(t); t = setTimeout(marcar, 150); }).observe(document.documentElement, { childList: true, subtree: true });
   marcar();
+})();
+
+
+/* =====================================================================
+   AUDITORÍA (11/12)
+   A. Combos y trío: la etiqueta "% OFF" de la foto pasa a "Ahorrás $X"
+      (el % se confundía con el 10% por transferencia).
+   B. Inicio: los que más venden primero (lapislázuli, volcánica, combos).
+   C. Inicio: franja con la promesa de marca debajo del banner.
+   D. Inicio: "Nuestra historia" corta + preguntas frecuentes antes del pie.
+   ===================================================================== */
+(function () {
+  var PRIMEROS = ['pulsera-de-lapislazuli', 'pulsera-de-piedra-volcanica', 'combo-fuego-piedra-volcanica-ojo-de-tigre', 'combo-noche-obsidiana-piedra-de-la-luna', 'combo-mar-lapislazuli-piedra-de-la-luna'];
+  var FAQ = [
+    ['¿Las piedras son naturales?', 'Sí. Trabajamos con piedra 100% natural: por eso cada pieza tiene su propio tono y su propia veta, y ninguna es igual a otra. La única excepción es la pulsera 7 chakras, que combina piedras de colores.'],
+    ['¿Me la puedo mojar?', 'Sí. La piedra, el cierre y la cadena de acero quirúrgico son resistentes al agua. No hace falta sacártela para bañarte.'],
+    ['¿Cómo sé mi talle?', 'En cada pulsera, en Medidas y talle, tenés la tabla y un video corto de cómo medirte la muñeca. Si te queda mal, te la rearmamos a tu medida sin costo de armado.'],
+    ['¿Cuánto tarda en llegar?', 'La despachamos en hasta 5 días hábiles por Andreani o Correo Argentino, a todo el país, y te pasamos el número de seguimiento. También podés retirarla sin cargo en Parque Avellaneda, CABA.'],
+    ['¿Cuánto sale el envío?', 'Una pieza: sucursal Andreani a $3.500. Dos o más piezas, o cualquier combo: envío gratis.'],
+    ['¿Qué pasa si se corta?', 'Te la rearmamos sin cargo. Solo necesitamos todas las cuentas (o la piedra, en los colgantes).'],
+    ['¿Es para regalar?', 'Sí. Va en su caja, con la tarjeta que cuenta la historia de la piedra. Si es regalo y no sabés el talle, escribinos y te ayudamos a elegirlo.'],
+    ['¿Cómo pago?', 'Con tarjeta o Mercado Pago, o por transferencia con 10% OFF. Si retirás, también en efectivo con 10% OFF.']
+  ];
+  var css = document.createElement('style');
+  css.textContent =
+    '.fa-promesa{background:#1a1410;color:#efe6d8;text-align:center;padding:22px 20px}' +
+    '.fa-promesa p{margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em;line-height:1.3}' +
+    '.fa-promesa small{display:block;margin-top:6px;font:400 13px/1.4 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}' +
+    '.fa-sec{max-width:880px;margin:0 auto;padding:48px 20px;font-family:"DM Sans",sans-serif;color:#1a1410}' +
+    '.fa-sec h2{margin:0 0 18px;font-family:Syne,sans-serif;font-weight:800;font-size:26px;letter-spacing:.04em;text-transform:uppercase;text-align:center}' +
+    '.fa-hist{display:grid;gap:14px;font-size:16px;line-height:1.65;text-align:center}' +
+    '.fa-hist p{margin:0}.fa-hist b{color:#c2502e}' +
+    '.fa-faq{border-top:1px solid rgba(26,20,16,.18)}' +
+    '.fa-faq details{border-bottom:1px solid rgba(26,20,16,.18)}' +
+    '.fa-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-weight:700;font-size:16px}' +
+    '.fa-faq summary::-webkit-details-marker{display:none}' +
+    '.fa-faq summary::after{content:"+";font-size:22px;font-weight:400;margin-left:12px}' +
+    '.fa-faq details[open] summary::after{content:"−"}' +
+    '.fa-faq details p{margin:0;padding:0 2px 16px;font-size:15px;line-height:1.6;color:#3b332d}' +
+    '@media(max-width:639px){.fa-promesa p{font-size:17px}.fa-sec{padding:36px 18px}.fa-sec h2{font-size:21px}}';
+  (document.head || document.documentElement).appendChild(css);
+
+  function num(t) { return parseInt(String(t).replace(/[^\d]/g, ''), 10) || 0; }
+  function slugDe(card) {
+    var a = card.querySelector('a[href]');
+    return a ? a.getAttribute('href').split('?')[0].replace(/\/$/, '').split('/').pop() : '';
+  }
+  /* A */
+  function ahorro() {
+    [].forEach.call(document.querySelectorAll('[class*="product-offer"]'), function (o) {
+      if (o.getAttribute('data-fa')) return;
+      var card = o.closest('[class*="product-wrapper"]');
+      if (!card || !/^(combo|trio)/.test(slugDe(card))) return;
+      var pr = card.querySelector('[class*="product-price"]');
+      var del = pr && pr.querySelector('del');
+      if (!del) return;
+      var antes = num(del.textContent), ahora = num(pr.textContent.replace(del.textContent, ''));
+      if (!(antes > ahora)) return;
+      o.setAttribute('data-fa', '1');
+      o.textContent = 'Ahorrás $' + (antes - ahora).toLocaleString('es-AR');
+    });
+  }
+  /* B */
+  function ordenar() {
+    if (location.pathname !== '/') return;
+    var grid = document.querySelector('.block-products-feed__products');
+    if (!grid || grid.getAttribute('data-fa')) return;
+    grid.setAttribute('data-fa', '1');
+    var cards = [].slice.call(grid.children);
+    PRIMEROS.slice().reverse().forEach(function (sl) {
+      var c = cards.filter(function (x) { return slugDe(x) === sl; })[0];
+      if (c) grid.insertBefore(c, grid.firstChild);
+    });
+  }
+  /* C y D */
+  function secciones() {
+    if (location.pathname !== '/' || document.querySelector('.fa-promesa')) return;
+    var hero = document.querySelector('.block-carrousel');
+    if (hero) {
+      var p = document.createElement('div');
+      p.className = 'fa-promesa';
+      p.innerHTML = '\x3cp>Piedras naturales nacidas del fuego de la tierra.\x3c/p>\x3csmall>Armadas a mano, una por una, en Buenos Aires\x3c/small>';
+      hero.parentNode.insertBefore(p, hero.nextSibling);
+    }
+    var info = document.querySelector('.block-purchase-info');
+    if (!info) return;
+    var h = document.createElement('section');
+    h.className = 'fa-sec';
+    h.innerHTML = '\x3ch2>Nuestra historia\x3c/h2>\x3cdiv class="fa-hist">' +
+      '\x3cp>Fuoco nació en 2023 del sueño de \x3cb>dos primos\x3c/b> que querían viajar de mochileros por Latinoamérica y bancarse el viaje vendiendo lo que hacían con las manos.\x3c/p>' +
+      '\x3cp>El viaje quedó pendiente. Las piedras se quedaron. Hoy el artesano arma cada pieza a mano, cuenta por cuenta, en Buenos Aires, y elige las piedras de los colgantes una por una, por su forma y su veta.\x3c/p>' +
+      '\x3cp>No vendemos promesas mágicas: vendemos piedras reales, con historia, hechas para usarse todos los días.\x3c/p>\x3c/div>';
+    var f = document.createElement('section');
+    f.className = 'fa-sec';
+    f.innerHTML = '\x3ch2>Preguntas frecuentes\x3c/h2>\x3cdiv class="fa-faq">' + FAQ.map(function (q) {
+      return '\x3cdetails>\x3csummary>' + q[0] + '\x3c/summary>\x3cp>' + q[1] + '\x3c/p>\x3c/details>';
+    }).join('') + '\x3c/div>';
+    info.parentNode.insertBefore(h, info);
+    info.parentNode.insertBefore(f, info);
+  }
+  function correr() { ahorro(); ordenar(); secciones(); }
+  function iniciar() {
+    correr();
+    var t;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(ahorro, 200); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+  window.FUOCO_FAQ = FAQ;
 })();
