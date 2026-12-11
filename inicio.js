@@ -30,18 +30,8 @@
     '@media (min-width:960px){.block-composed-images-text{padding-top:30px!important;padding-bottom:30px!important}}' +
     '.header-announcement__text{transition:opacity .35s}' +
     '.header-announcement__text.fu-out{opacity:0}' +
-    /* La barra de anuncios queda fija arriba; el menú se acomoda debajo. */
-    '.header-announcement{position:sticky;top:0;z-index:11}' +
-    '.header-menu--sticky{top:var(--fu-ann,43px)!important}' +
     '\x3c/style>');
 
-  function altoBarra() {
-    var bar = document.querySelector('.header-announcement');
-    if (!bar) return;
-    var fijar = function () { document.documentElement.style.setProperty('--fu-ann', bar.offsetHeight + 'px'); };
-    fijar();
-    if (window.ResizeObserver) new ResizeObserver(fijar).observe(bar); else window.addEventListener('resize', fijar);
-  }
   function anuncios() {
     var p = document.querySelector('.header-announcement__text');
     if (!p || !ANUNCIOS.length) return;
@@ -95,7 +85,6 @@
     arreglarLinks();
     fotosConLink();
     anuncios();
-    altoBarra();
     telefonoWhatsapp();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr);
