@@ -213,7 +213,8 @@ window.FUOCO_PROP = {
   var css = document.createElement('style');
   css.textContent = '.fv-prop-card{margin:2px 0 6px;font-family:Syne,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#c2492a;line-height:1.3}' +
     '.fv-gratis-card{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:2px 6px;font:500 12px/18px "DM Sans",sans-serif;letter-spacing:.96px;text-transform:uppercase;white-space:nowrap;pointer-events:none}' +
-    '.fv-gratis-card svg{width:22px;height:14px;flex:none}';
+    '.fv-gratis-card svg{width:22px;height:14px;flex:none}' +
+    '@media(max-width:767px){.fv-gr-env{display:none}}';
   (document.head || document.documentElement).appendChild(css);
   var CAMION = '\x3csvg viewBox="0 0 32 20" fill="currentColor" aria-hidden="true">\x3cdefs>\x3cmask id="fvcm">\x3crect width="32" height="20" fill="#fff"/>\x3ccircle cx="13" cy="16" r="4.3" fill="#000"/>\x3ccircle cx="25" cy="16" r="4.3" fill="#000"/>\x3c/mask>\x3c/defs>\x3cg mask="url(#fvcm)">\x3cpath d="M9.5 1h11a.5.5 0 0 1 .5.5V15H9V1.5a.5.5 0 0 1 .5-.5z"/>\x3cpath fill-rule="evenodd" d="M21.5 5H26l4 5v5h-9V5.5zM23 7v3h4.6L25.2 7z"/>\x3c/g>\x3cpath fill-rule="evenodd" d="M13 13a3 3 0 1 1 0 6a3 3 0 1 1 0-6zm0 1.9a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2zM25 13a3 3 0 1 1 0 6a3 3 0 1 1 0-6zm0 1.9a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2z"/>\x3crect y="3" width="7" height="1.8" rx=".9"/>\x3crect x="2" y="7" width="6" height="1.8" rx=".9"/>\x3crect y="11" width="7" height="1.8" rx=".9"/>\x3c/svg>';
   function marcar() {
@@ -237,7 +238,7 @@ window.FUOCO_PROP = {
         if (box && !box.querySelector('.fv-gratis-card')) {
           var g = document.createElement('span');
           g.className = 'fv-gratis-card background--primary contrast_text--primary';
-          g.innerHTML = CAMION + 'Envío gratis';
+          g.innerHTML = CAMION + '\x3cspan class="fv-gr-env">Envío \x3c/span>gratis';
           if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
           var cs = off && getComputedStyle(off);
           g.style.top = off ? (off.offsetTop + off.offsetHeight + 4) + 'px' : '8px';
