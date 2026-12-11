@@ -233,6 +233,7 @@ var CSS = '.fv-valor{margin:6px 0 14px}' +
 '.fv-lista li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;color:#2a231e}' +
 '.fv-lista svg{flex:none;width:16px;height:16px;margin-top:1px;stroke:#c2492a;fill:none;stroke-width:2}' +
 '.fv-ahorra{display:inline-block;margin:10px 0 0;font-size:13px;font-weight:700;color:#fff;background:#c2502e;border-radius:2px;padding:3px 9px}' +
+'.fv-gratis{display:table;margin:6px 0 0;font-size:13px;font-weight:700;color:#fff;background:#2e7d4f;border-radius:2px;padding:3px 9px}' +
 '#fv-desc{margin:18px 0 6px}' +
 '.fv-natural{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:9px 12px;border:1.5px solid #c2492a;border-radius:4px;background:#fbf3ea}' +
 '.fv-natural svg{flex:none;width:30px;height:30px}' +
@@ -268,7 +269,8 @@ var natural = SIN_NATURAL[slug] ? '' : '\x3cdiv class="fv-natural">' + sello + '
 /* 04/12: Nahuel pidió sacar gancho/bajada/3 líneas de arriba; quedan propiedades + sello natural (+ ahorro en combos). VALOR queda como dato. */
 var prop = (window.FUOCO_PROP || {})[slug];
 div.innerHTML = (prop ? '\x3cp class="fv-prop">' + esc(prop) + '\x3c/p>' : '') + natural +
-(a && /^(combo|trio)/.test(slug) ? '\x3cspan class="fv-ahorra">Ahorrás ' + plata(a) + ' vs. por separado\x3c/span>' : '');
+(a && /^(combo|trio)/.test(slug) ? '\x3cspan class="fv-ahorra">Ahorrás ' + plata(a) + ' vs. por separado\x3c/span>' : '') +
+(/^(combo|trio)/.test(slug) ? '\x3cspan class="fv-gratis">Envío gratis a todo el país\x3c/span>' : '');
 tit.parentNode.insertBefore(div, tit.nextSibling);
 selloConfianza(0);
 }

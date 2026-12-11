@@ -211,7 +211,8 @@ window.FUOCO_PROP = {
 };
 (function () {
   var css = document.createElement('style');
-  css.textContent = '.fv-prop-card{margin:2px 0 6px;font-family:Syne,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#c2492a;line-height:1.3}';
+  css.textContent = '.fv-prop-card{margin:2px 0 6px;font-family:Syne,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#c2492a;line-height:1.3}' +
+    '.fv-gratis-card{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:999px;background:#2e7d4f;color:#fff;font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}';
   (document.head || document.documentElement).appendChild(css);
   function marcar() {
     [].forEach.call(document.querySelectorAll('.block-products-feed__product-name, .products-feed__product-name'), function (h) {
@@ -225,6 +226,13 @@ window.FUOCO_PROP = {
       el.className = 'fv-prop-card';
       el.textContent = p;
       h.parentNode.insertBefore(el, h.nextSibling);
+      /* Combos y trío: etiqueta de envío gratis. */
+      if (/^(combo|trio)/.test(slug)) {
+        var g = document.createElement('span');
+        g.className = 'fv-gratis-card';
+        g.textContent = 'Envío gratis';
+        el.parentNode.insertBefore(g, el.nextSibling);
+      }
     });
   }
   function iniciar() {
@@ -233,4 +241,36 @@ window.FUOCO_PROP = {
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(marcar, 150); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+
+/* =====================================================================
+   Checkout: las opciones de envío de Andreani en recuadro verde
+   con la tarjetita "Opción favorita" (igual que en la ficha).
+   ===================================================================== */
+(function () {
+  if (!/^\/checkout/.test(location.pathname)) return;
+  document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
+    '.fs-andreani-co{outline:2px solid #2e7d4f!important;outline-offset:-2px;border-radius:4px;background:rgba(46,125,79,.06)!important}' +
+    '.fs-fav{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2e7d4f;color:#fff;font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}' +
+    '\x3c/style>');
+  function esAndreani(el) {
+    var img = el.querySelector('img');
+    return (img && /andreani/i.test(img.src + ' ' + (img.alt || ''))) || /andreani/i.test(el.textContent);
+  }
+  function marcar() {
+    [].forEach.call(document.querySelectorAll('input[type="radio"]'), function (r) {
+      /* Sube hasta la caja de la opción: la primera que tenga solo este radio. */
+      var c = r.closest('label') || r.parentElement;
+      var n = 0;
+      while (c && c.parentElement && 6 > n && c.parentElement.querySelectorAll('input[type="radio"]').length === 1) { c = c.parentElement; n++; }
+      if (!c || c === document.body || c.querySelector('.header-announcement,header,form') || c.offsetHeight > 220) return;
+      if (c.classList.contains('fs-andreani-co') || !esAndreani(c)) return;
+      c.classList.add('fs-andreani-co');
+      var tit = c.querySelector('p,span,b,strong,h4,h5,h6');
+      if (tit && !c.querySelector('.fs-fav')) tit.insertAdjacentHTML('beforeend', '\x3cspan class="fs-fav">Opción favorita\x3c/span>');
+    });
+  }
+  var t;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(marcar, 150); }).observe(document.documentElement, { childList: true, subtree: true });
+  marcar();
 })();
