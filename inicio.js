@@ -387,6 +387,8 @@ window.FUOCO_PROP = {
     info.parentNode.insertBefore(h, info);
     info.parentNode.insertBefore(f, info);
   }
+  /* Empretienda no deja cambiar el título del inicio (arma "Tienda online de Fuoco"): se cambia acá. */
+  if (location.pathname === '/') document.title = 'Fuoco · Pulseras y colgantes de piedras naturales hechas a mano';
   function correr() { ahorro(); ordenar(); secciones(); }
   function iniciar() {
     correr();
