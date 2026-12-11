@@ -419,6 +419,6 @@ else correr();
     }).observe(btn);
   }
   var css2 = document.createElement('style');
-  css2.textContent = '@media(max-width:959px){html.fa-fijo-on [class*="whatsapp"][class*="float"],html.fa-fijo-on .whatsapp-button{bottom:84px!important}}';
+  css2.textContent = '.chat{transition:bottom .25s}@media(max-width:959px){html.fa-fijo-on .chat{bottom:84px!important}}';
   document.head.appendChild(css2);
 })();
