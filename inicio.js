@@ -294,7 +294,7 @@ window.FUOCO_PROP = {
    A. Combos y trío: la etiqueta "% OFF" de la foto pasa a "Ahorrás $X"
       (el % se confundía con el 10% por transferencia).
    B. Inicio: los que más venden primero (lapislázuli, volcánica, combos).
-   C. Inicio: franja con la promesa de marca debajo del banner.
+   C. Inicio: franja con la promesa de marca antes de la colección.
    D. Inicio: "Nuestra historia" corta + preguntas frecuentes antes del pie.
    ===================================================================== */
 (function () {
@@ -363,12 +363,13 @@ window.FUOCO_PROP = {
   /* C y D */
   function secciones() {
     if (location.pathname !== '/' || document.querySelector('.fa-promesa')) return;
-    var hero = document.querySelector('.block-carrousel');
+    /* Va antes de "Toda la colección" (fuera de la primera pantalla) para no mover nada al cargar. */
+    var hero = document.querySelector('.block-products-feed');
     if (hero) {
       var p = document.createElement('div');
       p.className = 'fa-promesa';
       p.innerHTML = '\x3cp>Piedras naturales nacidas del fuego de la tierra.\x3c/p>\x3csmall>Armadas a mano, una por una, en Buenos Aires\x3c/small>';
-      hero.parentNode.insertBefore(p, hero.nextSibling);
+      hero.parentNode.insertBefore(p, hero);
     }
     var info = document.querySelector('.block-purchase-info');
     if (!info) return;
