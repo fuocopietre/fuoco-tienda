@@ -251,7 +251,8 @@ window.FUOCO_PROP = {
   if (!/^\/checkout/.test(location.pathname)) return;
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle>' +
     '.fs-andreani-co{outline:2px solid #2e7d4f!important;outline-offset:-2px;border-radius:4px;background:rgba(46,125,79,.06)!important}' +
-    '.fs-fav{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#2e7d4f;color:#fff;font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}' +
+    '.fs-andreani-co{position:relative!important;padding-top:22px!important}' +
+    '.fs-fav-co{position:absolute;top:0;left:0;padding:2px 10px;border-radius:3px 0 8px 0;background:#2e7d4f;color:#fff;font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;z-index:1}' +
     '\x3c/style>');
   function esAndreani(el) {
     var img = el.querySelector('img');
@@ -266,8 +267,7 @@ window.FUOCO_PROP = {
       if (!c || c === document.body || c.querySelector('.header-announcement,header,form') || c.offsetHeight > 220) return;
       if (c.classList.contains('fs-andreani-co') || !esAndreani(c)) return;
       c.classList.add('fs-andreani-co');
-      var tit = c.querySelector('p,span,b,strong,h4,h5,h6');
-      if (tit && !c.querySelector('.fs-fav')) tit.insertAdjacentHTML('beforeend', '\x3cspan class="fs-fav">Opción favorita\x3c/span>');
+      if (!c.querySelector('.fs-fav-co')) c.insertAdjacentHTML('afterbegin', '\x3cspan class="fs-fav-co">Opción favorita\x3c/span>');
     });
   }
   var t;
