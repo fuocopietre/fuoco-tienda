@@ -205,6 +205,7 @@ window.FUOCO_PROP = {
   'combo-fuego-piedra-volcanica-ojo-de-tigre': 'Fuerza · coraje · protección',
   'combo-noche-obsidiana-piedra-de-la-luna': 'Protección · intuición · nuevos comienzos',
   'combo-mar-lapislazuli-piedra-de-la-luna': 'Verdad · intuición · expresión',
+  'combo-ocaso-obsidiana-ojo-de-tigre': 'Protección · coraje · firmeza',
   'pulsera-de-obsidiana': 'Protección · verdad · autoconocimiento',
   'pulsera-7-chakras': 'Equilibrio · energía · armonía',
   'colgante-de-amatista': 'Calma · intuición · claridad mental'
