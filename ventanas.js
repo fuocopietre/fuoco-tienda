@@ -456,7 +456,7 @@ css.textContent =
 '.fa-porque h4{margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c2492a}' +
 '.fa-porque ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}' +
 '.fa-porque li{font-size:14px;line-height:1.4;color:#1a1614}' +
-'.fa-porque .fa-p{margin:0 0 8px;font-size:14px;line-height:1.45;color:#1a1614}' +
+'.fa-porque .fa-p::before,.fa-porque .fa-p::after{content:none!important;display:none!important}.fa-porque .fa-p{margin:0 0 8px;font-size:14px;line-height:1.45;color:#1a1614}' +
 '.fa-porque .fa-p b{font-weight:700}' +
 '.fa-porque .fa-p span{display:block;font-family:Syne,sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c2492a;margin:1px 0}' +
 '.fa-porque .fa-p i{font-style:italic;color:#3b332d}';
@@ -496,7 +496,7 @@ li.push('Envío gratis a todo el país.');
 li.push(trio ? 'Usalos juntos, rotalos o regalá uno: cada colgante se usa solo.' : 'Usalas juntas o regalá una: cada pulsera se usa sola.');
 var ps = piedrasDel().map(function (k) {
 var p = PIEDRAS[k];
-return '\x3cp class="fa-p">\x3cb>' + p[0] + '\x3c/b>\x3cspan>' + p[1] + '\x3c/span>\x3ci>' + p[2] + '\x3c/i>\x3c/p>';
+return '\x3cdiv class="fa-p">\x3cb>' + p[0] + '\x3c/b>\x3cspan>' + p[1] + '\x3c/span>\x3ci>' + p[2] + '\x3c/i>\x3c/div>';
 }).join('');
 var html = '\x3ch4>Por qué en combo\x3c/h4>\x3cul>' + li.map(function (x) { return '\x3cli>\x3cspan class="fa-chk">' + CHECK + '\x3c/span>' + x + '\x3c/li>'; }).join('') + '\x3c/ul>' +
 (ps ? '\x3ch4>Lo que guarda cada piedra\x3c/h4>' + ps : '');
