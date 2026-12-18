@@ -186,7 +186,7 @@
     '.cookie-banner{padding:8px 12px!important;font-size:12px!important;line-height:1.35!important;min-height:0!important}' +
     '.cookie-banner p,.cookie-banner span,.cookie-banner div{font-size:12px!important;line-height:1.35!important;margin:0!important}' +
     '.cookie-banner button,.cookie-banner a.button,.cookie-banner .uk-button{padding:4px 12px!important;font-size:12px!important;line-height:1.4!important;min-height:0!important;height:auto!important}' +
-    '@media(max-width:959px){.cookie-banner{display:flex!important;align-items:center;gap:8px;padding:5px 10px!important}' +
+    '@media(max-width:959px){body .cookie-banner{display:flex;align-items:center;gap:8px;padding:5px 10px!important}' +
     '.cookie-banner__text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.cookie-banner__close{flex:none;padding:0 4px!important}}';
   (document.head || document.documentElement).appendChild(css);
