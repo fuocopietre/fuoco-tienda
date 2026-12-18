@@ -530,7 +530,7 @@ p.innerHTML = 'Las dos pulseras van en el mismo largo. ¿Una es para regalar? \x
 encodeURIComponent('Hola! Quiero el ' + tit.trim() + ' con un largo distinto para cada pulsera') + '">Escribinos\x3c/a> y te las armamos en largos distintos.';
 /* en celu el campo Largo es una columna angosta: el aviso va debajo, a todo el ancho */
 var hijo = f, padre = f.parentElement;
-while (padre && padre.id !== 'add_to_cart-form' && padre.offsetWidth < f.offsetWidth * 1.3) { hijo = padre; padre = padre.parentElement; }
+while (padre && padre.id !== 'add_to_cart-form' && f.offsetWidth * 1.3 > padre.offsetWidth) { hijo = padre; padre = padre.parentElement; }
 if (padre && padre.offsetWidth >= f.offsetWidth * 1.3 && hijo !== f) padre.insertBefore(p, hijo.nextSibling);
 else if (padre && padre.offsetWidth >= f.offsetWidth * 1.3) f.parentNode.insertBefore(p, f.nextSibling);
 else f.appendChild(p);
