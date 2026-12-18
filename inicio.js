@@ -299,7 +299,7 @@ window.FUOCO_PROP = {
    D. Inicio: "Nuestra historia" corta + preguntas frecuentes antes del pie.
    ===================================================================== */
 (function () {
-  var PRIMEROS = ['pulsera-de-lapislazuli', 'pulsera-de-piedra-volcanica', 'combo-fuego-piedra-volcanica-ojo-de-tigre', 'combo-noche-obsidiana-piedra-de-la-luna', 'combo-mar-lapislazuli-piedra-de-la-luna'];
+  var PRIMEROS = ['pulsera-de-lapislazuli', 'pulsera-de-piedra-volcanica', 'combo-fuego-piedra-volcanica-ojo-de-tigre', 'combo-noche-obsidiana-piedra-de-la-luna', 'combo-ocaso-obsidiana-ojo-de-tigre', 'combo-mar-lapislazuli-piedra-de-la-luna'];
   var FAQ = [
     ['¿Las piedras son naturales?', 'Sí. Trabajamos con piedra 100% natural: por eso cada pieza tiene su propio tono y su propia veta, y ninguna es igual a otra. La única excepción es la pulsera 7 chakras, que combina piedras de colores.'],
     ['¿Me la puedo mojar?', 'Sí. La piedra, el cierre y la cadena de acero quirúrgico son resistentes al agua. No hace falta sacártela para bañarte.'],
@@ -398,4 +398,46 @@ window.FUOCO_PROP = {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   window.FUOCO_FAQ = FAQ;
+})();
+
+/* =====================================================================
+   CATEGORÍA COMBOS (18/12): franja con el porqué del combo arriba de la
+   grilla y el Combo Mar al final (pedido de Nahuel). Solo con el orden
+   por defecto (sin ?orden elegido por el cliente).
+   ===================================================================== */
+(function () {
+  if (!/^\/combos\/?$/.test(location.pathname)) return;
+  var ULTIMOS = ['combo-mar-lapislazuli-piedra-de-la-luna'];
+  var css = document.createElement('style');
+  css.textContent =
+    '.fa-combos-intro{margin:4px 0 26px;padding:22px 24px;background:#0E0C0B;color:#efe6d8;border-radius:4px;text-align:center}' +
+    '.fa-combos-intro h2{margin:0 0 8px;font-family:Syne,sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:#efe6d8}' +
+    '.fa-combos-intro p{margin:0 auto;max-width:640px;font-family:"DM Sans",sans-serif;font-size:15px;line-height:1.5;color:#efe6d8}' +
+    '.fa-combos-intro p b{color:#e0673f}' +
+    '@media(max-width:767px){.fa-combos-intro{padding:18px 16px}.fa-combos-intro h2{font-size:18px}.fa-combos-intro p{font-size:14px}}';
+  document.head.appendChild(css);
+  function slugDe(card) {
+    var a = card.querySelector('a[href]');
+    return a ? a.getAttribute('href').split('?')[0].replace(/\/+$/, '').split('/').pop() : '';
+  }
+  function correr() {
+    var head = document.querySelector('.category-feed__head');
+    var grid = document.querySelector('.category-feed .products-feed__products');
+    if (!head || !grid) return false;
+    if (!document.querySelector('.fa-combos-intro')) {
+      var d = document.createElement('div');
+      d.className = 'fa-combos-intro';
+      d.innerHTML = '\x3ch2>Dos piedras que se completan\x3c/h2>\x3cp>Ahorrás \x3cb>hasta $20.900\x3c/b> frente a comprarlas por separado y \x3cb>el envío corre por nuestra cuenta\x3c/b>. Usalas juntas o regalá una.\x3c/p>';
+      head.parentNode.insertBefore(d, head.nextSibling);
+    }
+    if (!location.search && !grid.getAttribute('data-fa')) {
+      grid.setAttribute('data-fa', '1');
+      [].slice.call(grid.children).forEach(function (c) {
+        if (ULTIMOS.indexOf(slugDe(c)) >= 0) grid.appendChild(c);
+      });
+    }
+    return true;
+  }
+  var n = 0;
+  (function loop() { if (!correr() && 30 > n++) setTimeout(loop, 300); })();
 })();

@@ -423,3 +423,119 @@ else correr();
   css2.textContent = '.chat{transition:bottom .25s}@media(max-width:959px){html.fa-fijo-on .chat{bottom:84px!important}}';
   document.head.appendChild(css2);
 })();
+/* =====================================================================
+   COMBOS (18/12): ficha de combos y trío más persuasiva.
+   - Sin el "17% OFF" nativo (ya está el "Ahorrás $X").
+   - Debajo del botón, envío gratis primero y sin la línea de $3.500.
+   - Aviso de largo: las dos en el mismo largo, o distintos por WhatsApp.
+   - Arriba de la descripción: por qué el combo + qué guarda cada piedra.
+   - Tildes brasa en vez del ✔️ violeta (en todas las fichas).
+   ===================================================================== */
+(function () {
+var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+var esCombo = /^(combo|trio)/.test(slug);
+var PIEDRAS = {
+'obsidiana': ['Obsidiana', 'Protección · verdad · autoconocimiento', 'Que te mires de frente y nada te quite tu verdad.'],
+'ojo de tigre': ['Ojo de tigre', 'Coraje · confianza · protección', 'Que camines con coraje y confíes en tu propio paso.'],
+'volcanica': ['Piedra volcánica', 'Fuerza · raíz · renacer', 'Que tengas raíz para quedarte firme y fuego para volver a empezar.'],
+'luna': ['Piedra de la luna', 'Intuición · ciclos · nuevos comienzos', 'Que confíes en tus ciclos y cada final te traiga un comienzo.'],
+'lapislazuli': ['Lapislázuli', 'Verdad · sabiduría · expresión', 'Que digas tu verdad con la sabiduría de los que vinieron antes.'],
+'citrino': ['Citrino', 'Alegría · abundancia · creatividad', 'Que tu alegría sea contagiosa y tus ideas encuentren su lugar.'],
+'onix cielo': ['Ónix cielo', 'Calma · comunicación · serenidad', 'Que tus palabras lleguen en calma y siempre vuelvas a puerto.']
+};
+var ORDEN = ['ojo de tigre', 'citrino', 'onix cielo', 'volcanica', 'obsidiana', 'luna', 'lapislazuli'];
+var CHECK = '\x3csvg viewBox="0 0 24 24" aria-hidden="true">\x3cpath d="M4 12.5l5 5L20 6.5"/>\x3c/svg>';
+var css = document.createElement('style');
+css.textContent =
+'html.fa-combo .product-vip__off{display:none!important}' +
+'.fa-chk{display:inline-flex;width:16px;height:16px;margin-right:8px;vertical-align:-2px}' +
+'.fa-chk svg{width:16px;height:16px;stroke:#c2492a;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
+'.fa-largo{margin:6px 0 4px;font-size:13px;line-height:1.45;color:#3b332d}' +
+'.fa-largo a{color:#c2492a;font-weight:600;text-decoration:underline}' +
+'.fa-porque{margin:0 0 18px;padding:14px 16px;border:1.5px solid #c2492a;border-radius:4px;background:#fbf3ea}' +
+'.fa-porque h4{margin:0 0 8px;font-family:Syne,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c2492a}' +
+'.fa-porque ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}' +
+'.fa-porque li{font-size:14px;line-height:1.4;color:#1a1614}' +
+'.fa-porque .fa-p{margin:0 0 8px;font-size:14px;line-height:1.45;color:#1a1614}' +
+'.fa-porque .fa-p b{font-weight:700}' +
+'.fa-porque .fa-p span{display:block;font-family:Syne,sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c2492a;margin:1px 0}' +
+'.fa-porque .fa-p i{font-style:italic;color:#3b332d}';
+document.head.appendChild(css);
+if (esCombo) document.documentElement.classList.add('fa-combo');
+
+function tildes() {
+[].forEach.call(document.querySelectorAll('.fuoco-acc__body p, .product-vip__description p'), function (p) {
+if (p.getAttribute('data-fa')) return;
+var html = p.innerHTML;
+if (!/^\s*✔️?/.test(html)) return;
+p.setAttribute('data-fa', '1');
+p.innerHTML = html.replace(/^\s*✔️?\s*/, '\x3cspan class="fa-chk">' + CHECK + '\x3c/span>');
+});
+}
+function piedrasDel() {
+var t = (document.querySelector('.product-vip__title') || {}).textContent || slug.replace(/-/g, ' ');
+t = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+if (/^trio/.test(slug)) return ['ojo de tigre', 'citrino', 'onix cielo'];
+return ORDEN.filter(function (k) { return t.indexOf(k) >= 0; });
+}
+function ahorro() {
+var a = document.querySelector('.fv-ahorra');
+var m = a && a.textContent.match(/\$\s?[\d.]+/);
+return m ? m[0].replace(/\s/g, '') : '';
+}
+function porque() {
+var bodies = [].filter.call(document.querySelectorAll('.fuoco-acc details'), function (d) {
+var s = d.querySelector('summary');
+return s && /^descripci/i.test(s.textContent.trim());
+}).map(function (d) { return d.querySelector('.fuoco-acc__body'); });
+if (!bodies.length) return false;
+var trio = /^trio/.test(slug), ah = ahorro();
+var li = [];
+if (ah) li.push('Ahorrás ' + ah + ' frente a comprarl' + (trio ? 'os' : 'as') + ' por separado.');
+li.push('Envío gratis a todo el país.');
+li.push(trio ? 'Usalos juntos, rotalos o regalá uno: cada colgante se usa solo.' : 'Usalas juntas o regalá una: cada pulsera se usa sola.');
+var ps = piedrasDel().map(function (k) {
+var p = PIEDRAS[k];
+return '\x3cp class="fa-p">\x3cb>' + p[0] + '\x3c/b>\x3cspan>' + p[1] + '\x3c/span>\x3ci>' + p[2] + '\x3c/i>\x3c/p>';
+}).join('');
+var html = '\x3ch4>Por qué en combo\x3c/h4>\x3cul>' + li.map(function (x) { return '\x3cli>\x3cspan class="fa-chk">' + CHECK + '\x3c/span>' + x + '\x3c/li>'; }).join('') + '\x3c/ul>' +
+(ps ? '\x3ch4>Lo que guarda cada piedra\x3c/h4>' + ps : '');
+bodies.forEach(function (b) {
+if (!b || b.querySelector('.fa-porque')) return;
+var d = document.createElement('div');
+d.className = 'fa-porque';
+d.innerHTML = html;
+b.insertBefore(d, b.firstChild);
+});
+return true;
+}
+function confianza() {
+var c = document.querySelector('#add_to_cart-form .fs-confianza');
+if (!c) return false;
+if (!c.getAttribute('data-fa')) {
+c.setAttribute('data-fa', '1');
+c.innerHTML = '\x3cb>Envío gratis a todo el país\x3c/b>\x3cbr>Retiro sin cargo en Parque Avellaneda, CABA\x3cbr>10% OFF pagando con transferencia o en efectivo al retirar';
+}
+return true;
+}
+function largo() {
+if (/^trio/.test(slug)) return true;
+var f = document.querySelector('#add_to_cart-form .field--atributos-0');
+if (!f) return false;
+if (f.querySelector('.fa-largo')) return true;
+var tit = (document.querySelector('.product-vip__title') || {}).textContent || 'combo';
+var p = document.createElement('p');
+p.className = 'fa-largo';
+p.innerHTML = 'Las dos pulseras van en el mismo largo. ¿Una es para regalar? \x3ca target="_blank" rel="noopener" href="https://wa.me/5491166052393?text=' +
+encodeURIComponent('Hola! Quiero el ' + tit.trim() + ' con un largo distinto para cada pulsera') + '">Escribinos\x3c/a> y te las armamos en largos distintos.';
+f.appendChild(p);
+return true;
+}
+var n = 0;
+(function loop() {
+tildes();
+var ok = !esCombo || (confianza() & largo() & porque());
+if (!ok && 30 > n++) setTimeout(loop, 300);
+else setTimeout(tildes, 1500);
+})();
+})();

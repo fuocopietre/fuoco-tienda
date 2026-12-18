@@ -209,14 +209,26 @@
     var forzadas = [];
     base.forEach(function (b) { (FORZADAS[b.slug] || []).forEach(function (s) { forzadas.push(s); }); });
 
+    /* Si la base es un combo o el trío, no sugerir sueltas de sus mismas piedras
+       (ya vienen adentro): mejor otro combo o la misma piedra en otro formato. */
+    var tiposDentro = {};
+    base.forEach(function (b) {
+      if (/^trio/.test(b.slug)) tiposDentro.colgante = 1;
+      else if (/^combo/.test(b.slug)) tiposDentro.pulsera = 1;
+    });
+    var baseCombo = tiposDentro.colgante || tiposDentro.pulsera;
+
     var lista = [];
     todos.forEach(function (p) {
       if (excluir[p.slug]) return;
+      var esCombo = /^(combo|trio)/.test(p.slug);
+      if (baseCombo && !esCombo && tiposDentro[p.tipo] && p.piedras.some(function (x) { return piedrasBase[x]; })) return;
       var puntos = 0, motivo = '';
       var fi = forzadas.indexOf(p.slug);
       var mismaPiedra = p.piedras.some(function (x) { return piedrasBase[x]; });
       var mismaFamilia = familiasDe(p.piedras).some(function (x) { return famBase[x]; });
       if (fi >= 0) { puntos = 100 - fi; motivo = 'Elegida para vos'; }
+      else if (baseCombo && esCombo) { puntos = 55 + (mismaFamilia ? 3 : 0); motivo = 'Otro combo'; }
       else if (mismaPiedra && !tiposBase[p.tipo]) { puntos = 50; motivo = 'Misma piedra, otro formato'; }
       else if (mismaFamilia && !mismaPiedra) { puntos = 30 + (tiposBase[p.tipo] ? 2 : 0); motivo = 'Combina en color'; }
       /* Relleno: si una piedra tiene pocas combinaciones, se completa con otras piezas. */
