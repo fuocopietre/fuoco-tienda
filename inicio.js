@@ -207,9 +207,16 @@
       var f = document.querySelector('.fa-fijo');
       var on = f && document.documentElement.classList.contains('fa-fijo-on') && getComputedStyle(f).display !== 'none';
       b.style.bottom = on ? f.offsetHeight + 'px' : '';
+      var c = document.querySelector('.chat');
+      if (!c || !window.matchMedia('(max-width:959px)').matches) return;
+      var visible = b.isConnected && b.offsetHeight > 0 && getComputedStyle(b).display !== 'none';
+      if (visible) c.style.setProperty('bottom', ((on ? f.offsetHeight : 0) + b.offsetHeight + 10) + 'px', 'important');
+      else c.style.removeProperty('bottom');
     }
     ajustar();
+    setTimeout(ajustar, 1500);
     new MutationObserver(ajustar).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    b.addEventListener('click', function (e) { if (e.target.closest('.cookie-banner__close')) setTimeout(ajustar, 50); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cookiesUnaLinea); else cookiesUnaLinea();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
