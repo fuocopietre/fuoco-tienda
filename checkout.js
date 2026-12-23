@@ -306,10 +306,10 @@
   document.head.insertAdjacentHTML('beforeend', '\x3cstyle id="fk-checkout">' +
     '#fk-recordar,#fk-completo,#fk-google,#fk-mp,#fk-nota,#fk-resumen,#fk-yendo{font-family:"DM Sans",sans-serif;color:#1A1410}' +
     '#fk-recordar{margin:18px 0 4px}#fk-recordar label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#5B4F47;cursor:pointer}#fk-recordar input{width:18px;height:18px;margin:1px 0 0;flex:none}' +
-    '#fk-completo{margin:16px 0 0;padding:10px 12px;border-radius:4px;background:rgba(46,125,79,.09);color:#2e7d4f;font-size:14px;line-height:1.4}' +
+    '#fk-completo{margin:-26px 0 34px;padding:10px 12px;border-radius:4px;background:rgba(46,125,79,.09);color:#2e7d4f;font-size:14px;line-height:1.4}' +
     '#fk-completo button,#fk-nota button{padding:0;border:0;background:none;font:inherit;color:#C2502E;text-decoration:underline;cursor:pointer}' +
     '#fk-nota{margin:20px 0 4px;font-size:14px}' +
-    '#fk-google{margin:18px 0 0;text-align:center}#fk-google>div{display:flex;justify-content:center;min-height:44px}#fk-google p{margin:10px 0 0;font-size:13px;color:#6B625B}' +
+    '#fk-google{margin:-26px 0 34px;text-align:center}#fk-google>div{display:flex;justify-content:center;min-height:44px}#fk-google p{margin:10px 0 0;font-size:13px;color:#6B625B}' +
     '#fk-mp{margin:22px 0 4px;padding:14px 16px;border:1px solid #D6C9B6;border-radius:6px;background:#FFFDF9}#fk-mp p{margin:6px 0 10px;font-size:14px;line-height:1.45;color:#5B4F47}.fk-mp-t{display:flex;gap:8px;align-items:center;font-size:15px}.fk-mp-t svg{color:#2e7d4f;flex:none}.fk-mp-l{display:flex;gap:6px}.fk-mp-l img{height:22px;width:auto}' +
     '#fk-yendo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#EFE6D8;text-align:center}#fk-yendo b{display:block;font:700 18px/1.35 Syne,sans-serif}#fk-yendo p{margin:8px 0 0;font-size:15px;color:#5B4F47}#fk-yendo i{display:block;width:34px;height:34px;margin:0 auto 18px;border:3px solid #D6C9B6;border-top-color:#C2502E;border-radius:50%;animation:fk-gira .9s linear infinite}@keyframes fk-gira{to{transform:rotate(360deg)}}' +
     '#fk-resumen{display:none}' +

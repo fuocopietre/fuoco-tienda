@@ -9,5 +9,7 @@ Scripts propios de la tienda fuoco.com.ar (Empretienda).
 - `ventanas.min.js`: versión comprimida que carga la tienda.
 - `inicio.js`: ajustes generales (Microsoft Clarity, fotos del inicio con link a su categoría, links del dominio viejo pasados a fuoco.com.ar).
 - `inicio.min.js`: versión comprimida que carga la tienda.
+- `checkout.js`: mejoras del checkout (recordar datos en el navegador del cliente, aviso antes de Mercado Pago, resumen en celu y botón de Google). El botón queda apagado hasta poner `GOOGLE_ID`. Los ajustes están arriba de todo.
+- `checkout.min.js`: versión comprimida que carga la tienda.
 
 En Etiquetas HTML (head) de Empretienda solo quedan las líneas `<script src="https://cdn.jsdelivr.net/gh/fuocopietre/fuoco-tienda@COMMIT/....min.js" defer>`, fijadas a un commit (jsDelivr deja `@main` en caché del navegador por 7 días). Después de cada cambio: minificar, subir a main y cambiar el commit de las líneas en el panel.
