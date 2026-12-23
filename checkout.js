@@ -82,6 +82,12 @@
     el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
   }
 
+  /* Después de buscar los envíos el input del código postal desaparece y queda el link "Cambiar CP1407". */
+  function cpActual() {
+    var cp = $(CAMPOS.cp.id), btn = $('checkout__edit-zip-code-btn');
+    return cp ? cp.value : ((btn && btn.textContent.match(/\d{4}/)) || [''])[0];
+  }
+
   function completar() {
     Object.keys(CAMPOS).forEach(function (k) {
       var c = CAMPOS[k], el = $(c.id);
@@ -89,9 +95,7 @@
       if (c.auto && el.getAttribute('autocomplete') !== c.auto) el.setAttribute('autocomplete', c.auto);
       if (hechos[k] || !datos[k]) return;
       if (c.dir) {
-        var cp = $(CAMPOS.cp.id), btn = $('checkout__edit-zip-code-btn');
-        var actual = cp ? cp.value : ((btn && btn.textContent.match(/\d{4}/)) || [''])[0];
-        if (String(actual) !== String(datos.cp)) return;
+        if (!datos.cp || cpActual() !== String(datos.cp)) return;
       }
       hechos[k] = true;
       if (el.disabled || (el.value && el.tagName !== 'SELECT')) return;
@@ -230,7 +234,7 @@
       pendiente = {};
       Object.keys(CAMPOS).forEach(function (k) {
         var el = $(CAMPOS[k].id);
-        var v = el ? el.value.trim() : (viejos[k] || '');
+        var v = k === 'cp' ? cpActual() : el ? el.value.trim() : (viejos[k] || '');
         if (v) pendiente[k] = v;
       });
     } else if (f.querySelector('#step-2')) {
