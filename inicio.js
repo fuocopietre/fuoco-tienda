@@ -306,11 +306,9 @@ window.FUOCO_PROP = {
   }
   function marcar() {
     [].forEach.call(document.querySelectorAll('input[type="radio"]'), function (r) {
-      /* Sube hasta la caja de la opción: la primera que tenga solo este radio. */
-      var c = r.closest('label') || r.parentElement;
-      var n = 0;
-      while (c && c.parentElement && 6 > n && c.parentElement.querySelectorAll('input[type="radio"]').length === 1) { c = c.parentElement; n++; }
-      if (!c || c === document.body || c.querySelector('.header-announcement,header,form') || c.offsetHeight > 220) return;
+      /* La fila de esa opción. (Antes subía buscando la caja con un solo radio y, con la opción ya elegida, pintaba toda la sección.) */
+      var c = r.closest('.checkout__shipment-result-list-item');
+      if (!c) return;
       if (c.classList.contains('fs-andreani-co') || !esAndreani(c)) return;
       c.classList.add('fs-andreani-co');
       if (!c.querySelector('.fs-fav-co')) c.insertAdjacentHTML('afterbegin', '\x3cspan class="fs-fav-co">Opción favorita\x3c/span>');
